@@ -197,7 +197,7 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
       var root=document.querySelector('.gr-nm');if(!root)return;
       var outs=root.querySelectorAll('.gr-nm-out'),url=root.querySelector('.gr-nm-url'),site=root.querySelector('.gr-nm-site'),pill=root.querySelector('.gr-nm-pill'),caret=root.querySelector('.gr-nm-caret'),field=root.querySelector('.gr-nm-field');
       var pal=[['#1f3a3d','#f4f3ee','#f2b84b','#121311'],['#f4e9dc','#3a1f14','#c4552d','#ffffff'],['#1d1e1b','#cdf23a','#cdf23a','#121311'],['#e8eef7','#16213e','#3d5af1','#ffffff'],['#2b1d33','#f6d6e8','#ff7ab6','#2b1d33']];
-      var demo=['Wave House','The Sauna Corner','Bee Sweet','Your Business'],d=0,c=0,t=null,user=false;
+      var demo=['The Wave House','The Sauna Corner','Finlay McArthur','Your Business'],d=0,c=0,t=null,user=false;
       function show(txt){var s=txt||'Your Business';for(var i=0;i<outs.length;i++)outs[i].textContent=s;
         var h=0,l=s.toLowerCase();for(var j=0;j<l.length;j++)h=(h*31+l.charCodeAt(j))%997;var p=pal[h%pal.length];
         site.style.background=p[0];site.style.color=p[1];pill.style.background=p[2];pill.style.color=p[3];
