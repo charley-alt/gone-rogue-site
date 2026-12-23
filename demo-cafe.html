@@ -1,13 +1,172 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head>
-<script src="/assets/consent.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Gone Rogue</title><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="/assets/logo-cream.png">
-<style>@font-face{font-family:'Archivo';src:url('/fonts/Archivo-400.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Archivo';src:url('/fonts/Archivo-700.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Archivo';src:url('/fonts/Archivo-900.woff2') format('woff2');font-weight:900;font-display:swap}
-@font-face{font-family:'Valentino';src:url('/fonts/Valentino-Italic.woff2') format('woff2'),url('/fonts/Valentino-Italic.otf') format('opentype');font-style:italic}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#121311;color:#f4f3ee;font-family:'Archivo',sans-serif;text-align:center;padding:24px}
-h1{font-weight:900;text-transform:uppercase;font-size:clamp(40px,7vw,80px);line-height:.95;margin:24px 0 8px}
-em{display:block;font-family:'Valentino',serif;font-weight:400;text-transform:none;color:#cdf23a}
-p{color:#b9b9b0}a{display:inline-block;margin-top:20px;background:#cdf23a;color:#121311;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12px;padding:14px 22px;text-decoration:none}</style></head>
-<body><main><img src="/assets/logo-seal.png" alt="Gone Rogue" width="120" height="120"><h1>This page <em>has gone rogue.</em></h1><p>It does not exist or it has moved.</p><a href="/">Back to home</a></main></body></html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Pannier &amp; Pot, Barnstaple | Concept site by Gone Rogue</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A concept café website by Gone Rogue Web Design, showing what a simple, mobile-first site for a North Devon café could look like.">
+<link rel="icon" type="image/png" href="assets/logo-cream.png">
+<style>
+@font-face{font-family:'Baloo 2';src:url('demo/baloo-2-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Baloo 2';src:url('demo/baloo-2-latin-800-normal.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Nunito Sans';src:url('demo/nunito-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Nunito Sans';src:url('demo/nunito-sans-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--cream:#fff7ea;--green:#24473a;--mustard:#f2b632;--tomato:#d4553a;--ink:#20221f;--oat:#f3e6cf}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Nunito Sans',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1;margin:0}
+a{color:inherit}
+.concept{position:sticky;top:0;z-index:20;background:#121311;color:#f4f3ee;font-size:13px;padding:9px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.concept b{color:#cdf23a}.concept a{color:#cdf23a;font-weight:700;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:'Baloo 2';font-weight:800;font-size:28px;color:var(--green);text-decoration:none}
+.logo span{color:var(--tomato)}
+.open{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--green);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+.open i{width:10px;height:10px;border-radius:50%;background:#3aa35a;display:block}
+.open.shut i{background:var(--tomato)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 80px}
+.hero h1{font-size:clamp(46px,6.5vw,92px);color:var(--green);letter-spacing:-.01em}
+.hero h1 span{color:var(--tomato)}
+.hero p{font-size:19px;max-width:480px;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 22px;border:2px solid var(--green)}
+.btn.p{background:var(--green);color:var(--cream)}
+.plate{display:block;width:100%;height:auto}
+.strip{background:var(--green);color:var(--cream);padding:14px 0;font-weight:700;text-align:center}
+.strip b{color:var(--mustard)}
+section{padding:88px 0}
+h2{font-size:clamp(36px,4.4vw,58px);color:var(--green)}
+.sub{font-size:18px;max-width:560px;margin:12px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 22px}
+.tabs button{font:700 16px 'Nunito Sans';border:2px solid var(--green);background:none;border-radius:999px;padding:9px 18px;cursor:pointer;color:var(--green)}
+.tabs button[aria-selected="true"]{background:var(--green);color:var(--cream)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.item{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:2px dotted #cdbd9d}
+.item b{display:block;font-size:18px}.item span{font-size:14.5px;color:#5c5a50}
+.item em{font-style:normal;font-family:'Baloo 2';font-weight:800;font-size:20px;color:var(--tomato);white-space:nowrap}
+.tags{font-size:12px;font-weight:700;color:var(--green)}
+.board{background:var(--green);color:var(--cream);border-radius:22px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.board h2{color:var(--mustard)}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,247,234,.2);font-weight:700;font-size:17px}
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.ev{background:var(--oat);border-radius:18px;padding:24px}
+.ev .d{display:inline-block;background:var(--tomato);color:#fff;font-weight:800;border-radius:10px;padding:6px 10px;font-size:14px}
+.ev h3{font-size:26px;color:var(--green);margin:14px 0 6px}
+.ev p{margin:0;font-size:15px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.hours{background:#fff;border-radius:18px;padding:26px}
+.hours div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #efe4cf}
+.hours div.today{font-weight:800;color:var(--tomato)}
+form.tb{background:#fff;border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.tb label{font-weight:700;font-size:14px}
+form.tb input,form.tb select{width:100%;margin-top:5px;border:2px solid #e6d9bf;border-radius:12px;padding:11px;font:inherit;background:var(--cream)}
+form.tb button{grid-column:1/-1;background:var(--tomato);color:#fff;border:0;border-radius:14px;padding:15px;font:800 17px 'Baloo 2';cursor:pointer}
+.msg{grid-column:1/-1;display:none;margin:0;font-weight:700;color:var(--green)}
+footer{background:var(--ink);color:#e9e2d2;padding:48px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+@media (max-width:860px){.hero,.board,.visit{grid-template-columns:1fr}.menu{grid-template-columns:1fr}.events{grid-template-columns:1fr}section{padding:64px 0}.hero{padding-bottom:56px}}
+@media (max-width:520px){form.tb{grid-template-columns:1fr}.open{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="concept"><span><b>Concept site</b> by Gone Rogue Web Design. Pannier &amp; Pot isn’t a real business.</span><a href="cafe-restaurant-websites-north-devon.html">← Café websites</a></div>
+
+<div class="wrap">
+  <header class="top"><a class="logo" href="#">Pannier <span>&amp;</span> Pot</a><span class="open" id="open"><i></i><span>Open today 8am to 4pm</span></span></header>
+  <div class="hero">
+    <div>
+      <h1>Proper breakfasts, <span>big</span> cakes, good coffee.</h1>
+      <p>A small, busy café round the corner from Barnstaple’s Pannier Market. Local bacon, sourdough from down the road, and a different traybake every day.</p>
+      <div class="btns"><a class="btn p" href="#menu">See the menu</a><a class="btn" href="#visit">Book a table</a></div>
+    </div>
+    <svg class="plate" viewBox="0 0 500 420" role="img" aria-label="Illustration of a coffee cup and a slice of cake">
+      <circle cx="250" cy="210" r="190" fill="#f3e6cf"/>
+      <ellipse cx="190" cy="300" rx="120" ry="26" fill="#e6d3ae"/>
+      <path d="M110 170 H270 L250 300 H130 Z" fill="#24473a"/>
+      <path d="M270 200 Q320 205 312 245 Q305 280 260 272" fill="none" stroke="#24473a" stroke-width="16"/>
+      <ellipse cx="190" cy="170" rx="80" ry="16" fill="#6b3f22"/>
+      <path d="M170 140 Q160 120 175 100 M200 140 Q190 115 207 92" stroke="#cdbd9d" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M300 300 L410 260 L410 330 L300 340 Z" fill="#f2b632"/>
+      <path d="M300 300 L410 260 L410 278 L300 318 Z" fill="#fff7ea"/>
+      <path d="M300 300 L410 260" stroke="#d4553a" stroke-width="10"/>
+    </svg>
+  </div>
+</div>
+<div class="strip">Today’s traybake: <b>Lemon and blueberry</b>. Dogs welcome inside.</div>
+
+<section id="menu"><div class="wrap">
+  <h2>The menu</h2>
+  <p class="sub">Everything’s made here, every morning. Ask us about allergens and we’ll happily help.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="b">Breakfast</button><button role="tab" aria-selected="false" data-t="l">Lunch</button><button role="tab" aria-selected="false" data-t="c">Cakes and drinks</button>
+  </div>
+  <div class="menu" data-p="b">
+    <div class="item"><div><b>The Pannier fry-up</b><span>Local bacon and sausage, eggs, beans, mushrooms, sourdough</span></div><em>£11.50</em></div>
+    <div class="item"><div><b>Smashed avocado</b><span>Sourdough, chilli, lime, poached egg <span class="tags">V</span></span></div><em>£8.95</em></div>
+    <div class="item"><div><b>Bacon bap</b><span>Soft white bap, brown or red sauce</span></div><em>£5.50</em></div>
+    <div class="item"><div><b>Porridge</b><span>Oats, honey, berries, seeds <span class="tags">VG option</span></span></div><em>£6.25</em></div>
+  </div>
+  <div class="menu" data-p="l" hidden>
+    <div class="item"><div><b>Soup of the day</b><span>With sourdough and salted butter</span></div><em>£7.25</em></div>
+    <div class="item"><div><b>Devon crab sandwich</b><span>Lemon mayo, rocket, granary</span></div><em>£11.95</em></div>
+    <div class="item"><div><b>Cheddar and chutney toastie</b><span>Mature cheddar, house chutney <span class="tags">V</span></span></div><em>£7.50</em></div>
+    <div class="item"><div><b>Halloumi wrap</b><span>Roasted peppers, hummus, salad <span class="tags">V</span></span></div><em>£8.75</em></div>
+  </div>
+  <div class="menu" data-p="c" hidden>
+    <div class="item"><div><b>Traybake of the day</b><span>Ask what’s on the counter</span></div><em>£3.50</em></div>
+    <div class="item"><div><b>Cream tea</b><span>Two scones, clotted cream, jam (cream first, obviously)</span></div><em>£7.95</em></div>
+    <div class="item"><div><b>Flat white</b><span>Oat or dairy</span></div><em>£3.40</em></div>
+    <div class="item"><div><b>Hot chocolate</b><span>With or without the works</span></div><em>£3.75</em></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="board">
+    <div><h2>On the board this week</h2><p style="margin:12px 0 0;color:#d9e3dc">Specials change every Monday. Follow us for the new board.</p></div>
+    <ul><li><span>Leek and potato soup</span><span>£7.25</span></li><li><span>Pulled pork bap with slaw</span><span>£9.50</span></li><li><span>Sticky toffee traybake</span><span>£3.50</span></li></ul>
+  </div>
+</div></section>
+
+<section style="background:var(--oat)"><div class="wrap">
+  <h2>What’s on</h2>
+  <div class="events">
+    <div class="ev"><span class="d">Every Thursday</span><h3>Quiz night</h3><p>Teams of up to six, 7pm start. Pizza and prizes.</p></div>
+    <div class="ev"><span class="d">First Saturday</span><h3>Pancake morning</h3><p>Stacks, toppings and the kids eat half price.</p></div>
+    <div class="ev"><span class="d">Book ahead</span><h3>Private hire</h3><p>Birthdays, baby showers and leaving dos after hours.</p></div>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap visit">
+  <div>
+    <h2>Come and see us</h2>
+    <p class="sub" style="margin-bottom:24px">Two minutes from the Pannier Market, with a town car park around the corner.</p>
+    <div class="hours" id="hours"></div>
+  </div>
+  <form class="tb" onsubmit="event.preventDefault();this.querySelector('.msg').style.display='block'">
+    <h3 style="grid-column:1/-1;font-size:30px;color:var(--green)">Book a table</h3>
+    <div><label for="n">Name</label><input id="n" autocomplete="name"></div>
+    <div><label for="p">People</label><select id="p"><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+    <div><label for="d">Day</label><input id="d" type="date"></div>
+    <div><label for="t">Time</label><select id="t"><option>9:00</option><option>10:30</option><option>12:00</option><option>13:30</option></select></div>
+    <button type="submit">Request a table</button>
+    <p class="msg">This is a concept site, so bookings aren’t live. On a real site, the café would get your request straight away.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><div><b style="font-family:'Baloo 2';font-size:24px">Pannier &amp; Pot</b><br>Barnstaple, North Devon</div><div>A concept site designed and built by <a href="index.html" style="color:#cdf23a;font-weight:700">Gone Rogue Web Design</a>.<br>Want one like this? <a href="cafe-restaurant-websites-north-devon.html" style="color:#cdf23a;font-weight:700">See café websites</a></div></div></footer>
+<script>
+(function(){
+var tabs=document.querySelectorAll('[role=tab]');
+tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.menu').forEach(function(m){m.hidden=m.getAttribute('data-p')!==b.getAttribute('data-t')})})});
+var H=[['Monday','8am to 4pm'],['Tuesday','8am to 4pm'],['Wednesday','8am to 4pm'],['Thursday','8am to 4pm, quiz from 7pm'],['Friday','8am to 4pm'],['Saturday','8am to 5pm'],['Sunday','Closed']];
+var d=(new Date().getDay()+6)%7,h=document.getElementById('hours');
+H.forEach(function(r,i){var e=document.createElement('div');if(i===d)e.className='today';e.innerHTML='<span>'+r[0]+'</span><span>'+r[1]+'</span>';h.appendChild(e)});
+var o=document.getElementById('open');if(d===6){o.classList.add('shut');o.lastChild.textContent='Closed today, back tomorrow at 8am'}else{o.lastChild.textContent='Open today '+H[d][1].split(',')[0]}
+})();
+</script>
+</body>
+</html>
