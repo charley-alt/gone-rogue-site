@@ -140,8 +140,8 @@
 
   var local = /north-devon/.test(path);
   var css = '' +
-    '.gr-pop-bg{position:fixed;inset:0;background:rgba(18,19,17,.55);z-index:9998;opacity:0;transition:opacity .25s}' +
-    '.gr-pop{position:fixed;z-index:9999;right:24px;bottom:24px;width:min(420px,calc(100vw - 32px));background:#121311;color:#f4f3ee;border-top:4px solid #cdf23a;padding:30px 28px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:Archivo,system-ui,sans-serif;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}' +
+    '.gr-pop-bg{position:fixed;inset:0;background:rgba(18,19,17,.55);z-index:10000;opacity:0;transition:opacity .25s}' +
+    '.gr-pop{position:fixed;z-index:10001;right:24px;bottom:24px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow-y:auto;box-sizing:border-box;background:#121311;color:#f4f3ee;border-top:4px solid #cdf23a;padding:30px 28px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:Archivo,system-ui,sans-serif;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}' +
     '.gr-pop.on,.gr-pop-bg.on{opacity:1;transform:none}' +
     '.gr-pop h2{margin:0 0 12px;font-weight:900;font-size:26px;line-height:1;letter-spacing:-.01em;text-transform:uppercase;color:#f4f3ee}' +
     '.gr-pop h2 span{display:block;margin-top:.12em;font-family:Valentino,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:#cdf23a;font-size:1.25em}' +
@@ -170,6 +170,12 @@
       '<a class="gr-pop-go" href="free-website-check.html">Get my free check</a>' +
       '<button type="button" class="gr-pop-no">No thanks</button>';
     document.body.appendChild(bg); document.body.appendChild(d);
+    var ck = document.getElementById('gr-cookie');
+    if (ck) {
+      var cr = ck.getBoundingClientRect(), pr = d.getBoundingClientRect();
+      if (cr.right > pr.left && cr.left < pr.right) d.style.bottom = (innerHeight - cr.top + 12) + 'px';
+      if (d.getBoundingClientRect().top < 12) d.style.bottom = '24px';
+    }
     var last = document.activeElement;
     requestAnimationFrame(function () { bg.classList.add('on'); d.classList.add('on'); d.querySelector('.gr-pop-go').focus({ preventScroll: true }); });
     function close() {
