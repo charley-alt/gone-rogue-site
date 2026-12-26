@@ -174,38 +174,49 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
 
     <!-- SWIPE THE WORK -->
     <style>
-    .gr-dk{position:relative;background:#cdf23a;color:#121311;overflow:hidden;padding:96px 52px}
+    .gr-dk{position:relative;background:#cdf23a;color:#121311;overflow:hidden;padding:clamp(80px,9vw,130px) max(5vw,16px)}
     .gr-dk-bg{position:absolute;left:-2%;right:-2%;top:52%;transform:translateY(-50%) rotate(-4deg);font-weight:900;font-size:clamp(120px,24vw,340px);line-height:.8;letter-spacing:-.05em;text-transform:uppercase;color:rgba(18,19,17,.07);white-space:nowrap;pointer-events:none;user-select:none}
-    .gr-dk-in{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(36px,5vw,72px)}
-    .gr-dk-copy{flex:1 1 360px;min-width:0;max-width:520px}
+    .gr-dk-in{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(40px,6vw,90px);max-width:1240px;margin:0 auto}
+    .gr-dk-copy{position:relative;flex:1 1 360px;min-width:0;max-width:540px}
+    .gr-dk-eye{display:block;margin-bottom:18px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#3d4708}
     .gr-dk-h{margin:0;font-weight:900;font-size:clamp(46px,6.2vw,92px);line-height:.88;letter-spacing:-.03em;text-transform:uppercase}
-    .gr-dk-h span{display:block;margin-top:.1em;font-family:'Valentino',serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.05em;line-height:.95}
+    .gr-dk-h span{display:block;margin-top:.04em;font-family:'Valentino',serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.22em;line-height:.85}
     .gr-dk-p{margin:26px 0 0;max-width:440px;font-size:17px;line-height:1.65;color:#2a3108}
-    .gr-dk-ctas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:30px;max-width:540px}
-    .gr-dk-ctas a{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;min-height:50px;padding:0 18px;border-radius:2px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#121311;border:1.5px solid #121311}
+    .gr-dk-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .gr-dk-ctas a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:16px 28px;border-radius:999px;font:800 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#121311;border:1.5px solid #121311;transition:transform .2s}
+    .gr-dk-ctas a:hover{transform:rotate(-2deg) scale(1.04)}
     .gr-dk-ctas a.gr-dk-solid{background:#121311;color:#cdf23a}
-    .gr-dk-stage{flex:1.2 1 420px;min-width:0;display:flex;flex-direction:column;align-items:center}
+    .gr-dk-copy .nx-sp{width:40px;height:40px;right:6%;top:-30px;fill:#121311}
+    .gr-dk-stage{position:relative;flex:1.2 1 420px;min-width:0;display:flex;flex-direction:column;align-items:center}
     .gr-dk-deck{position:relative;width:min(100%,620px);aspect-ratio:5/4}
-    .gr-dk-card{position:absolute;inset:0;background:#121311;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(18,19,17,.55);display:flex;flex-direction:column;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease;will-change:transform}
+    .gr-dk-card{position:absolute;inset:0;background:#f4f3ee;border-radius:20px;padding:0 8px;overflow:hidden;box-shadow:0 30px 50px -26px rgba(18,19,17,.6);display:flex;flex-direction:column;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease;will-change:transform}
     .gr-dk-card.drag{transition:none;cursor:grabbing}
-    .gr-dk-card img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:top center;display:block;pointer-events:none}
-    .gr-dk-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;color:#f4f3ee}
+    .gr-dk-bar{flex:none;display:flex;gap:6px;padding:12px 6px}.gr-dk-bar i{width:9px;height:9px;border-radius:50%;background:#c9c7bd}
+    .gr-dk-card img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:left top;display:block;border-radius:12px;pointer-events:none}
+    .gr-dk-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 10px 18px;color:#121311}
     .gr-dk-cap>div{min-width:0}
-    .gr-dk-name{font-size:clamp(16px,2vw,21px);font-weight:900;text-transform:uppercase}
-    .gr-dk-type{margin-top:3px;font-size:13px;color:#b9b9b1}
-    .gr-dk-num{flex:none;font-size:12px;font-weight:800;letter-spacing:.1em;color:#cdf23a}
-    .gr-dk-ctrl{display:flex;align-items:center;gap:14px;margin-top:24px}
-    .gr-dk-ctrl button{width:52px;height:52px;border-radius:50%;border:1.5px solid #121311;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+    .gr-dk-name{font-size:clamp(18px,2.2vw,24px);font-weight:900;line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+    .gr-dk-type{margin-top:5px;font-size:14px;color:#55554d}
+    .gr-dk-num{flex:none;padding:7px 12px;border-radius:999px;background:#121311;color:#cdf23a;font-size:11px;font-weight:800;letter-spacing:.1em}
+    .gr-dk-tag{position:absolute;z-index:40;left:-34px;top:-34px;width:112px;height:112px;fill:#121311;pointer-events:none}
+    .gr-dk-tag svg{display:block;width:100%;height:100%;animation:nxspin 20s linear infinite}
+    .gr-dk-tag b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:800 12px/1.1 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cdf23a;transform:rotate(-12deg)}
+    .gr-dk-stage>.nx-sp{width:46px;height:46px;right:-14px;top:42%;fill:#f4f3ee;z-index:40;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+    .gr-dk-ctrl{display:flex;align-items:center;gap:14px;margin-top:30px}
+    .gr-dk-ctrl button{width:54px;height:54px;border-radius:50%;border:1.5px solid #121311;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .2s}
+    .gr-dk-ctrl button:hover{transform:scale(1.08)}
     .gr-dk-ctrl button.gr-dk-next{background:#121311;border-color:#121311}
     .gr-dk-ctrl button:focus-visible,.gr-dk-ctas a:focus-visible{outline:2px solid #121311;outline-offset:3px}
-    .gr-dk-lbl{min-width:150px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-    @media (max-width:768px){.gr-dk{padding:64px 22px}.gr-dk-deck{aspect-ratio:4/4.2;width:calc(100% - 44px);margin-top:36px;align-self:flex-start}.gr-dk-lbl{min-width:110px}}
-    @media (prefers-reduced-motion:reduce){.gr-dk-card{transition:none}}
+    .gr-dk-lbl{min-width:150px;padding:12px 18px;border-radius:999px;background:#f4f3ee;text-align:center;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    @media (max-width:768px){.gr-dk{padding:70px 20px}.gr-dk-deck{aspect-ratio:4/4.4;width:calc(100% - 44px);margin-top:40px;align-self:flex-start}.gr-dk-lbl{min-width:110px}.gr-dk-tag{width:86px;height:86px;left:-14px;top:-30px}.gr-dk-tag b{font-size:9.5px}.gr-dk-stage>.nx-sp{display:none}}
+    @media (prefers-reduced-motion:reduce){.gr-dk-card{transition:none}.gr-dk-tag svg{animation:none}}
     </style>
     <section class="gr-dk" aria-labelledby="gr-dk-h">
       <div class="gr-dk-bg" aria-hidden="true">Go rogue Go rogue</div>
       <div class="gr-dk-in">
         <div class="gr-dk-copy">
+          <span class="nx-sp"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
+          <span class="gr-dk-eye">Recent work</span>
           <h2 class="gr-dk-h" id="gr-dk-h">Websites worth<span>stopping for.</span></h2>
           <p class="gr-dk-p">Swipe through real sites I’ve built for small businesses, from a Chivenor surf shop to a film and TV production designer.</p>
           <div class="gr-dk-ctas">
@@ -214,17 +225,10 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
           </div>
         </div>
         <div class="gr-dk-stage">
+          <span class="gr-dk-tag" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0l7 18 17-10-3 20 20-1-13 15 17 10-19 7 9 18-20-4-1 20-14-14-14 14-1-20-20 4 9-18-19-7 17-10L5 27l20 1-3-20 17 10z"/></svg><b>Swipe<br>me</b></span>
+          <span class="nx-sp"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
           <div class="gr-dk-deck" role="region" aria-roledescription="carousel" aria-label="Recent projects">
-          <div class="gr-dk-card" data-i="0"><img src="assets/work/sauna-900.webp" alt="The Sauna Corner website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">The Sauna Corner</div><div class="gr-dk-type">Sauna training and events</div></div><span class="gr-dk-num">01 / 10</span></div></div>
-          <div class="gr-dk-card" data-i="1"><img src="assets/work/wavehouse-900.webp" alt="Wave House website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Wave House</div><div class="gr-dk-type">Surf shop, coffee and barbers, Chivenor</div></div><span class="gr-dk-num">02 / 10</span></div></div>
-          <div class="gr-dk-card" data-i="2"><img src="assets/work/gemrandall-900.webp" alt="Gem Randall website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Gem Randall</div><div class="gr-dk-type">Production designer, film and TV</div></div><span class="gr-dk-num">03 / 10</span></div></div>
-          <div class="gr-dk-card" data-i="3"><img src="assets/work/sheepkind-900.webp" alt="Sheepkind website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Sheepkind</div><div class="gr-dk-type">Wool from rescued sheep, Somerset</div></div><span class="gr-dk-num">04 / 10</span></div></div>
-          <div class="gr-dk-card" data-i="4"><img src="assets/work/spectralscore-900.webp" alt="Spectral Score website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Spectral Score</div><div class="gr-dk-type">Film and TV music library</div></div><span class="gr-dk-num">05 / 10</span></div></div>
-          <div class="gr-dk-card" data-i="5"><img src="assets/work/alba-900.webp" alt="Alba &amp; Bright website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Alba &amp; Bright</div><div class="gr-dk-type">Marketing consultant, North Devon</div></div><span class="gr-dk-num">06 / 10</span></div></div>
-          <div class="gr-dk-card" data-i="6"><img src="assets/work/cinematic-900.webp" alt="The Cinematic Interior website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">The Cinematic Interior</div><div class="gr-dk-type">Interior styling, Bristol</div></div><span class="gr-dk-num">07 / 10</span></div></div>
-          <div class="gr-dk-card" data-i="7"><img src="assets/work/finlay-900.webp" alt="Finlay McArthur website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Finlay McArthur</div><div class="gr-dk-type">Author, poet and coach</div></div><span class="gr-dk-num">08 / 10</span></div></div>
-          <div class="gr-dk-card" data-i="8"><img src="assets/work/charlielynam-900.webp" alt="Charlie Lynam website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Charlie Lynam</div><div class="gr-dk-type">Set decorator, film and TV</div></div><span class="gr-dk-num">09 / 10</span></div></div>
-          <div class="gr-dk-card" data-i="9"><img src="assets/work/archaeodomus-900.webp" alt="ArchaeoDomus website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">ArchaeoDomus</div><div class="gr-dk-type">Heritage consultancy</div></div><span class="gr-dk-num">10 / 10</span></div></div>
+          <div class="gr-dk-card" data-i="0"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/wavehouse-900.webp" alt="The Wave House website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">The Wave House</div><div class="gr-dk-type">Surf shop, coffee and barbers, Chivenor</div></div><span class="gr-dk-num">1 / 11</span></div></div><div class="gr-dk-card" data-i="1"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/sauna-900.webp" alt="The Sauna Corner website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">The Sauna Corner</div><div class="gr-dk-type">Sauna training and events</div></div><span class="gr-dk-num">2 / 11</span></div></div><div class="gr-dk-card" data-i="2"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/finlay-900.webp" alt="Finlay McArthur website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Finlay McArthur</div><div class="gr-dk-type">Author, poet and coach</div></div><span class="gr-dk-num">3 / 11</span></div></div><div class="gr-dk-card" data-i="3"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/gemrandall-900.webp" alt="Gem Randall website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Gem Randall</div><div class="gr-dk-type">Production designer, film and TV</div></div><span class="gr-dk-num">4 / 11</span></div></div><div class="gr-dk-card" data-i="4"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/sheepkind-900.webp" alt="Sheepkind website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Sheepkind</div><div class="gr-dk-type">Wool from rescued sheep, Somerset</div></div><span class="gr-dk-num">5 / 11</span></div></div><div class="gr-dk-card" data-i="5"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/signature4k-900.webp" alt="Signature 4K website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Signature 4K</div><div class="gr-dk-type">Ceramic coatings</div></div><span class="gr-dk-num">6 / 11</span></div></div><div class="gr-dk-card" data-i="6"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/spectralscore-900.webp" alt="Spectral Score website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Spectral Score</div><div class="gr-dk-type">Film and TV music library</div></div><span class="gr-dk-num">7 / 11</span></div></div><div class="gr-dk-card" data-i="7"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/alba-900.webp" alt="Alba &amp; Bright website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Alba &amp; Bright</div><div class="gr-dk-type">Marketing consultant, North Devon</div></div><span class="gr-dk-num">8 / 11</span></div></div><div class="gr-dk-card" data-i="8"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/cinematic-900.webp" alt="The Cinematic Interior website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">The Cinematic Interior</div><div class="gr-dk-type">Interior styling, Bristol</div></div><span class="gr-dk-num">9 / 11</span></div></div><div class="gr-dk-card" data-i="9"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/charlielynam-900.webp" alt="Charlie Lynam website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">Charlie Lynam</div><div class="gr-dk-type">Set decorator, film and TV</div></div><span class="gr-dk-num">10 / 11</span></div></div><div class="gr-dk-card" data-i="10"><div class="gr-dk-bar"><i></i><i></i><i></i></div><img src="assets/work/archaeodomus-900.webp" alt="ArchaeoDomus website homepage" loading="lazy" draggable="false"><div class="gr-dk-cap"><div><div class="gr-dk-name">ArchaeoDomus</div><div class="gr-dk-type">Heritage consultancy</div></div><span class="gr-dk-num">11 / 11</span></div></div>
           </div>
           <div class="gr-dk-ctrl">
             <button type="button" class="gr-dk-prev" aria-label="Previous project"><svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="#121311" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1L1 7l6 6M1 7h16"/></svg></button>
@@ -259,15 +263,45 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     })();
     </script>
 
+    <style>
+    .nx-h{margin:0;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(44px,6.4vw,96px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+    .nx-h .v{font-family:Valentino,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.2em;line-height:.8}
+    .nx-eye{display:block;margin-bottom:18px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .nx-pill{display:inline-flex;align-items:center;min-height:52px;padding:16px 30px;border-radius:999px;font:800 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .2s}
+    .nx-pill:hover{transform:rotate(-2deg) scale(1.04)}
+    .nx-sp{position:absolute;pointer-events:none;animation:nxpulse 3.4s ease-in-out infinite}.nx-sp svg{display:block;width:100%;height:100%}
+    .nx-star{position:absolute;pointer-events:none}.nx-star svg{display:block;width:100%;height:100%;animation:nxspin 20s linear infinite}
+    .nx-star b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:800 11px/1.15 Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-12deg)}
+    @keyframes nxpulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.78) rotate(20deg)}}
+    @keyframes nxspin{to{transform:rotate(360deg)}}
+    @media (max-width:760px){.nx-who .nx-sp,.nx-in .s1,.nx-in .s3,.nx-te .nx-sp{display:none}}
+    @media (prefers-reduced-motion:reduce){.nx-sp,.nx-star svg,.nx-who li{animation:none!important}}
+    </style>
     <!-- INTRO -->
-    <div data-reveal="" class="gr-intro gr-pad" style="background:#f4f3ee;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div style="font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#6b6b62;margin-bottom:24px;">The truth</div>
-      <h2 class="gr-h2" style="margin:0;font-weight:900;font-size:52px;line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:#121311;">Small doesn’t mean <span style="font-family: Valentino, serif; font-weight: 400; font-style: italic; text-transform: none; color: rgb(18, 19, 17); font-size:2.32em;margin-left:.22em">ordinary.</span></h2>
-      <div class="gr-2col" style="display:flex;gap:64px;margin-top:46px;max-width:1000px;">
-        <p style="flex:1;margin:0;font-size:17px;line-height:1.75;color:#3d3d38;">Just because you’re not a multinational with a marketing department doesn’t mean your website should look like you built it at midnight on a free template.</p>
-        <p style="flex:1;margin:0;font-size:17px;line-height:1.75;color:#3d3d38;">Your customers are judging you in seconds. A website that looks professional, feels right, and works properly isn’t a luxury. It’s the difference between winning the job and losing it to someone bigger. <strong style="color:#121311;">That’s where I come in.</strong></p>
+    <style>
+    .nx-in{position:relative;overflow:hidden;background:#f4f3ee;color:#121311;padding:clamp(90px,10vw,150px) max(5vw,16px);text-align:center}
+    .nx-in .nx-eye{color:#5d6b10}
+    .nx-in .nx-h{position:relative;display:inline-block}
+    .nx-in .nx-h .v{display:block;color:#5d6b10;margin-top:.04em}
+    .nx-in-p{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);max-width:980px;margin:46px auto 0;text-align:left;font-size:18px;line-height:1.7;color:#33332e}
+    .nx-in-p p{margin:0}
+    .nx-tag{display:inline-block;margin-top:44px;padding:14px 26px;border-radius:999px;background:#121311;color:#cdf23a;font:800 14px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg)}
+    .nx-in .nx-star{width:clamp(96px,9vw,130px);height:clamp(96px,9vw,130px);right:-8%;top:-30%;fill:#cdf23a}.nx-in .nx-star b{color:#121311}
+    .nx-in .s1{width:46px;height:46px;left:-60px;top:10%;fill:#121311}
+    .nx-in .s2{width:30px;height:30px;left:12%;bottom:18%;fill:#5d6b10;animation-delay:-1.2s}
+    .nx-in .s3{width:38px;height:38px;right:14%;bottom:24%;fill:#cdf23a;animation-delay:-2s}
+    @media (max-width:760px){.nx-in-p{grid-template-columns:1fr}.nx-in .nx-star{right:-4%;top:-70%;width:84px;height:84px}.nx-in .nx-star b{font-size:8px}.nx-in .s1{left:-30px;width:28px;height:28px}}
+    </style>
+    <section class="nx-in" aria-labelledby="nx-in-h">
+      <span class="nx-sp s2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="nx-sp s3"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
+      <span class="nx-eye">The truth</span>
+      <h2 class="nx-h" id="nx-in-h">Small doesn’t mean <span class="v">ordinary.</span><span class="nx-star"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0l7 18 17-10-3 20 20-1-13 15 17 10-19 7 9 18-20-4-1 20-14-14-14 14-1-20-20 4 9-18-19-7 17-10L5 27l20 1-3-20 17 10z"/></svg><b>Big<br>business<br>energy</b></span><span class="nx-sp s1"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span></h2>
+      <div class="nx-in-p">
+        <p>Just because you’re not a multinational with a marketing department doesn’t mean your website should look like you built it at midnight on a free template.</p>
+        <p>Your customers are judging you in seconds. A website that looks professional, feels right, and works properly isn’t a luxury. It’s the difference between winning the job and losing it to someone bigger.</p>
       </div>
-    </div>
+      <span class="nx-tag">That’s where I come in</span>
+    </section>
 
     <!-- ABOUT (cut-out stickers + scroll reveal) -->
     <style>
@@ -426,87 +460,115 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     </script>
 
     <!-- PROCESS -->
-    <div data-reveal="" id="how-it-works" class="gr-proc gr-pad" style="background:#121311;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div style="font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#cdf23a;margin-bottom:18px;">How it works</div>
-      <h2 class="gr-h2" style="margin:0 0 56px;font-weight:900;font-size:49px;line-height:.94;letter-spacing:-.02em;text-transform:uppercase;color:#f4f3ee;">No Faff. <span style="font-family: 'Valentino',serif; font-weight: 400; font-style: italic; text-transform: none; color: #cdf23a; font-size:1.76em; margin-top: 10px; margin-right: 10px; margin-bottom: 10px;margin-left:.22em">Just good work.</span></h2>
-      <div class="gr-grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:48px;">
-        <div style="border-top:2px solid #cdf23a;padding-top:24px;">
-          <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:16px;"><span style="font-family: Valentino; font-size:53px; color: #f4f3ee; line-height: 1;font-style:italic;padding-left:.12em">1.</span></div>
-          <h3 style="margin:0 0 12px;font-weight:800;font-size:22px;text-transform:uppercase;color:#f4f3ee;">A Proper Chat</h3>
-          <p style="margin:0;font-size:15px;line-height:1.7;color:#9a9a91;">We’ll talk through what you need and what you actually want people to do when they land on your site. No formal brief, just a conversation.</p>
-        </div>
-        <div style="border-top:2px solid rgba(255,255,255,.18);padding-top:24px;">
-          <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:16px;"><span style="font-family: Valentino; font-size:53px; color: #f4f3ee; line-height: 1;font-style:italic;padding-left:.12em">2.</span></div>
-          <h3 style="margin:0 0 12px;font-weight:800;font-size:22px;text-transform:uppercase;color:#f4f3ee;">I Build It</h3>
-          <p style="margin:0;font-size:15px;line-height:1.7;color:#9a9a91;">I’ll design and develop your site, checking in with you as we go. No disappearing acts. No surprises.</p>
-        </div>
-        <div style="border-top:2px solid rgba(255,255,255,.18);padding-top:24px;">
-          <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:16px;"><span style="font-family: Valentino; font-size:53px; color: #f4f3ee; line-height: 1;font-style:italic;padding-left:.12em">3.</span></div>
-          <h3 style="margin:0 0 12px;font-weight:800;font-size:22px;text-transform:uppercase;color:#f4f3ee;">You Go Live</h3>
-          <p style="margin:0;font-size:15px;line-height:1.7;color:#9a9a91;">Once you’re happy, we launch. And I don’t just vanish. Support is there if you need it.</p>
-        </div>
-      </div>
-    </div>
+    <style>
+    .nx-pr{position:relative;overflow:hidden;background:#f4f3ee;color:#121311;padding:clamp(40px,5vw,70px) max(5vw,16px) clamp(90px,10vw,140px);text-align:center;background-image:linear-gradient(rgba(18,19,17,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(18,19,17,.06) 1px,transparent 1px);background-size:48px 48px}
+    .nx-pr .nx-eye{color:#5d6b10}
+    .nx-pr .nx-h .v{color:#5d6b10}
+    .nx-steps{list-style:none;display:flex;justify-content:center;max-width:1180px;margin:64px auto 0;padding:0}
+    .nx-step{position:relative;flex:1 1 0;max-width:380px;min-height:340px;margin:0 -8px;padding:34px 30px;border-radius:26px;background:var(--bg);color:var(--fg);text-align:left;transform:rotate(var(--r));box-shadow:0 26px 44px -24px rgba(18,19,17,.5);transition:transform .3s;z-index:calc(1 + var(--i))}
+    .nx-step:hover{transform:rotate(0) translateY(-12px) scale(1.03);z-index:5}
+    .nx-num{display:inline-block;padding:8px 14px;border-radius:999px;border:1.5px solid currentColor;font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .nx-step h3{margin:70px 0 14px;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(30px,3vw,44px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+    .nx-step p{margin:0;font-size:16px;line-height:1.65;opacity:.85}
+    .nx-pr .nx-sp{width:44px;height:44px;fill:#cdf23a;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+    @media (max-width:860px){.nx-steps{flex-direction:column;align-items:center;gap:0}.nx-step{flex:none;margin:-10px 0;width:100%;min-height:0}.nx-step h3{margin-top:40px}}
+    </style>
+    <section class="nx-pr" id="how-it-works" aria-labelledby="nx-pr-h">
+      <span class="nx-eye">How it works</span>
+      <h2 class="nx-h" id="nx-pr-h">No faff. <span class="v">Just good work.</span></h2>
+      <ol class="nx-steps"><li class="nx-step" style="--bg:#cdf23a;--fg:#121311;--r:-6deg;--i:0"><span class="nx-num">Step 1</span><h3>A proper chat</h3><p>We’ll talk through what you need and what you actually want people to do when they land on your site. No formal brief, just a conversation.</p></li><li class="nx-step" style="--bg:#121311;--fg:#f4f3ee;--r:3deg;--i:1"><span class="nx-num">Step 2</span><h3>I build it</h3><p>I’ll design and develop your site, checking in with you as we go. No disappearing acts. No surprises.</p></li><li class="nx-step" style="--bg:#ecebe4;--fg:#121311;--r:-2deg;--i:2"><span class="nx-num">Step 3</span><h3>You go live</h3><p>Once you’re happy, we launch. And I don’t just vanish. Support is there if you need it.</p></li></ol>
+      <span class="nx-sp" style="right:9%;top:46%"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
+    </section>
 
     <!-- WHO -->
-    <div data-reveal="" class="gr-who gr-pad" style="background:#f4f3ee;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <h2 class="gr-h2" style="margin: 0; max-width: 920px; font-weight: 900; font-size:41px; line-height: 1.02; letter-spacing: -.02em; text-transform: uppercase; color: #121311; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px">Built for the businesses just getting started <span style="font-family: 'Valentino',serif; font-weight: 400; font-style: italic; text-transform: none; font-size:2.1em; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; color: #1f211c;margin-left:.22em">or ready to level up.</span></h2>
-      <p style="max-width:680px;margin:26px 0 44px;font-size:16px;line-height:1.7;color:#54544c;">Trading from your spare bedroom, just landed your first big client, or long overdue for a glow-up? This is for you. If you’ve ever thought “I know my website isn’t good enough,” let’s fix that.</p>
-      <div class="gr-grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px 40px;max-width:980px;">
-        <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #d6d4cb;padding:16px 0;"><span style="color:#cdf23a;font-size:18px;">✦</span><span style="font-size:15px;font-weight:600;color:#222;">Makers &amp; independent brands</span></div>
-        <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #d6d4cb;padding:16px 0;"><span style="color:#cdf23a;font-size:18px;">✦</span><span style="font-size:15px;font-weight:600;color:#222;">Trades &amp; service businesses</span></div>
-        <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #d6d4cb;padding:16px 0;"><span style="color:#cdf23a;font-size:18px;">✦</span><span style="font-size:15px;font-weight:600;color:#222;">Personal trainers &amp; coaches</span></div>
-        <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #d6d4cb;padding:16px 0;"><span style="color:#cdf23a;font-size:18px;">✦</span><span style="font-size:15px;font-weight:600;color:#222;">Creatives &amp; consultants</span></div>
-        <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #d6d4cb;padding:16px 0;"><span style="color:#cdf23a;font-size:18px;">✦</span><span style="font-size:15px;font-weight:600;color:#222;">New businesses finding their feet</span></div>
-        <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #d6d4cb;padding:16px 0;"><span style="color:#cdf23a;font-size:18px;">✦</span><span style="font-size:15px;font-weight:600;color:#222;">Established brands ready for a refresh</span></div>
-      </div>
-    </div>
+    <style>
+    .nx-who{position:relative;overflow:hidden;background:#cdf23a;color:#121311;padding:clamp(90px,10vw,150px) max(5vw,16px);text-align:center}
+    .nx-who .nx-h{max-width:1100px;margin:0 auto;font-size:clamp(38px,5.4vw,80px)}
+    .nx-who .nx-h .v{display:block;margin-top:.06em}
+    .nx-who p{max-width:620px;margin:28px auto 0;font-size:18px;line-height:1.7;color:#2a3108}
+    .nx-who ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 14px;max-width:960px;margin:50px auto 0;padding:0}
+    .nx-who li{padding:16px 26px;border-radius:999px;background:var(--bg);color:var(--fg);font:800 clamp(14px,1.4vw,18px) Archivo,sans-serif;letter-spacing:.02em;transform:rotate(var(--r));box-shadow:0 14px 24px -14px rgba(18,19,17,.55);animation:nxfloat 6s ease-in-out infinite;transition:transform .2s}
+    .nx-who li:hover{transform:rotate(0) scale(1.06)}
+    @keyframes nxfloat{50%{translate:0 -8px}}
+    .nx-who .nx-sp{fill:#121311}
+    </style>
+    <section class="nx-who" aria-labelledby="nx-who-h">
+      <span class="nx-sp" style="width:48px;height:48px;left:7%;top:16%"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="nx-sp" style="width:30px;height:30px;right:10%;top:22%;animation-delay:-1.4s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="nx-sp" style="width:40px;height:40px;right:16%;bottom:14%;fill:#f4f3ee;animation-delay:-.6s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
+      <h2 class="nx-h" id="nx-who-h">Built for the businesses just getting started <span class="v">or ready to level up.</span></h2>
+      <p>Trading from your spare bedroom, just landed your first big client, or long overdue for a glow-up? This is for you. If you’ve ever thought “I know my website isn’t good enough,” let’s fix that.</p>
+      <ul><li style="--r:-6deg;--bg:#121311;--fg:#cdf23a;animation-delay:-0.0s">Makers &amp; independent brands</li><li style="--r:4deg;--bg:#f4f3ee;--fg:#121311;animation-delay:-0.7s">Trades &amp; service businesses</li><li style="--r:-2deg;--bg:#121311;--fg:#f4f3ee;animation-delay:-1.4s">Personal trainers &amp; coaches</li><li style="--r:7deg;--bg:#f4f3ee;--fg:#121311;animation-delay:-2.1s">Creatives &amp; consultants</li><li style="--r:-4deg;--bg:#121311;--fg:#cdf23a;animation-delay:-2.8s">New businesses finding their feet</li><li style="--r:3deg;--bg:#f4f3ee;--fg:#121311;animation-delay:-3.5s">Established brands ready for a refresh</li></ul>
+    </section>
 
     <!-- TESTIMONIALS -->
-    <div data-reveal="" id="reviews" class="gr-test gr-pad" style="background:#1b1b19;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div style="font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#cdf23a;margin-bottom:48px;">What people say</div>
-      <div class="gr-grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px;">
-        <div style="background:#121311;padding:38px 32px;border-radius:3px;">
-          <div style="font-family:'Valentino',serif;font-style:italic;font-size:120px;color:#cdf23a;line-height:.95;height:44px;">“</div>
-          <p style="margin: 0 0 26px; font-size:22px; line-height: 1.55; color: #e6e6df; font-family: 'Valentino',serif; font-style: italic">Charley was absolutely amazing. Excellent communicator, very flexible and worked quickly. She’s also an absolute gem of a human being&hellip;</p>
-          <div style="font-size:11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6b6b62; font-family: 'Archivo',sans-serif">Megan, Feb 2026</div>
-        </div>
-        <div style="background:#121311;padding:38px 32px;border-radius:3px;">
-          <div style="font-family:'Valentino',serif;font-style:italic;font-size:120px;color:#cdf23a;line-height:.95;height:44px;">“</div>
-          <p style="margin: 0 0 26px; font-size:22px; line-height: 1.55; color: #e6e6df; font-family: 'Valentino',serif; font-style: italic">&hellip;The design was perfect, the support was beyond what I could have asked for&hellip;</p>
-          <div style="font-size:11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6b6b62; font-family: 'Archivo',sans-serif">Michael, Mar 2026</div>
-        </div>
-        <div style="background:#121311;padding:38px 32px;border-radius:3px;">
-          <div style="font-family:'Valentino',serif;font-style:italic;font-size:120px;color:#cdf23a;line-height:.95;height:44px;">“</div>
-          <p style="margin: 0 0 26px; font-size:22px; line-height: 1.55; color: #e6e6df; font-family: 'Valentino',serif; font-style: italic">She interpreted my design brief really well - right first time, on time, and was a pleasure to work with.</p>
-          <div style="font-size:11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6b6b62; font-family: 'Archivo',sans-serif">Mike, Apr 2026</div>
-        </div>
-      </div>
-      <a href="testimonials.html" style="display:inline-block;margin-top:40px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#cdf23a;cursor:pointer;border-bottom:1px solid rgba(205,242,58,.4);padding-bottom:4px;">→ Read More Reviews</a>
-    </div>
+    <style>
+    .nx-te{position:relative;overflow:hidden;background:#121311;color:#f4f3ee;padding:clamp(90px,10vw,150px) max(5vw,16px);text-align:center}
+    .nx-te .nx-eye{color:#cdf23a}
+    .nx-te .nx-h .v{color:#cdf23a}
+    .nx-rvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);max-width:1180px;margin:64px auto 50px;align-items:start}
+    .nx-rv{position:relative;margin:0;padding:54px 30px 30px;border-radius:24px;background:var(--bg);color:var(--fg);text-align:left;transform:rotate(var(--r));box-shadow:0 26px 40px -22px rgba(0,0,0,.7);transition:transform .3s}
+    .nx-rv:nth-child(2){margin-top:46px}
+    .nx-rv:hover{transform:rotate(0) translateY(-8px)}
+    .nx-q{position:absolute;top:-34px;left:24px;width:68px;height:68px;border-radius:50%;background:#121311;color:#cdf23a;border:3px solid var(--bg);font:400 64px/1.15 Valentino,serif;text-align:center}
+    .nx-rv blockquote{margin:0;font-family:Archivo,sans-serif;font-weight:600;font-size:clamp(18px,1.6vw,22px);line-height:1.4}
+    .nx-rv figcaption{display:inline-block;margin-top:22px;padding:7px 14px;border-radius:999px;background:#121311;color:#cdf23a;font:800 11px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .nx-te .nx-pill{background:#cdf23a;color:#121311}
+    .nx-te .nx-sp{fill:#cdf23a}
+    @media (max-width:860px){.nx-rvs{grid-template-columns:1fr;gap:56px;max-width:460px}.nx-rv:nth-child(2){margin-top:0}}
+    </style>
+    <section class="nx-te" id="reviews" aria-labelledby="nx-te-h">
+      <span class="nx-sp" style="width:46px;height:46px;left:8%;top:14%"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="nx-sp" style="width:30px;height:30px;right:9%;top:20%;fill:#f4f3ee;animation-delay:-1.5s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
+      <span class="nx-eye">What people say</span>
+      <h2 class="nx-h" id="nx-te-h">Kind words <span class="v">from lovely clients.</span></h2>
+      <div class="nx-rvs"><figure class="nx-rv" style="--bg:#cdf23a;--fg:#121311;--r:-4deg"><span class="nx-q">“</span><blockquote>Charley was absolutely amazing. Excellent communicator, very flexible and worked quickly. She’s also an absolute gem of a human being&hellip;</blockquote><figcaption>Megan, Feb 2026</figcaption></figure><figure class="nx-rv" style="--bg:#f4f3ee;--fg:#121311;--r:3deg"><span class="nx-q">“</span><blockquote>&hellip;The design was perfect, the support was beyond what I could have asked for&hellip;</blockquote><figcaption>Michael, Mar 2026</figcaption></figure><figure class="nx-rv" style="--bg:#ecebe4;--fg:#121311;--r:-2deg"><span class="nx-q">“</span><blockquote>She interpreted my design brief really well, right first time, on time, and was a pleasure to work with.</blockquote><figcaption>Mike, Apr 2026</figcaption></figure></div>
+      <a class="nx-pill" href="testimonials.html">Read more reviews</a>
+    </section>
 
     <!-- CONTACT -->
-    <div data-reveal="" class="gr-contact gr-pad" style="background:#cdf23a;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div class="gr-2col" style="display:flex;gap:72px;">
-        <div class="gr-contact-l" style="width:46%;">
-          <h2 class="gr-h2" style="margin:0;font-weight:900;font-size:49px;line-height:.92;letter-spacing:-.02em;text-transform:uppercase;color:#121311;">Got a project<br>in mind?</h2>
-          <p style="max-width: 380px; margin: 26px 0 32px; font-size: 20px; line-height: 1.7; color: #1c2406">Tell me what you’re working on. Even if it’s just an idea, I’d love to hear it.</p>
+    <style>
+    .nx-co{position:relative;overflow:hidden;background:#ecebe4;color:#121311;padding:clamp(90px,10vw,150px) max(5vw,16px)}
+    .nx-co-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center;max-width:1180px;margin:0 auto}
+    .nx-co .nx-eye{color:#5d6b10}
+    .nx-co .nx-h{position:relative}
+    .nx-co .nx-h .v{display:block;color:#5d6b10}
+    .nx-co-l p{max-width:420px;margin:24px 0 0;font-size:18px;line-height:1.7;color:#33332e}
+    .nx-co .nx-star{width:110px;height:110px;right:4%;top:-56px;fill:#cdf23a}.nx-co .nx-star b{color:#121311;font-size:10px}
+    .nx-fold{position:relative;margin-top:44px;padding:clamp(28px,4vw,46px);background:#f4f3ee;border-radius:0 24px 24px 24px;transform:rotate(1.2deg);box-shadow:0 30px 50px -28px rgba(18,19,17,.5)}
+    .nx-fold::before{content:"New enquiry";position:absolute;left:0;bottom:100%;padding:13px 22px 9px;background:#f4f3ee;border-radius:14px 14px 0 0;font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .nx-fold [data-form]>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .nx-fold [data-form]>div:first-child>div:last-child{grid-column:1/-1}
+    .nx-fold label{display:block;margin:0 0 7px 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .nx-fold input,.nx-fold select,.nx-fold textarea{width:100%;box-sizing:border-box;min-height:52px;padding:14px 20px;border:1.5px solid #121311;border-radius:999px;background:#fff;color:#121311;font:16px Archivo,sans-serif;appearance:none}
+    .nx-fold select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23121311' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 20px center;padding-right:44px}
+    .nx-fold textarea{min-height:130px;border-radius:24px;resize:vertical}
+    .nx-fold input:focus,.nx-fold select:focus,.nx-fold textarea:focus{outline:3px solid #cdf23a;outline-offset:2px}
+    .nx-fold [data-action=send]{display:inline-flex;align-items:center;min-height:54px;margin-top:22px;padding:16px 34px;border-radius:999px;background:#121311;color:#cdf23a;font:800 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .2s}
+    .nx-fold [data-action=send]:hover{transform:rotate(-2deg) scale(1.04)}
+    .nx-fold [data-form] p{margin:16px 0 0;font-size:13px;color:#55554d}.nx-fold [data-form] p a{color:#121311}
+    @media (max-width:860px){.nx-co-in{grid-template-columns:1fr}.nx-fold{transform:none}.nx-fold [data-form]>div:first-child{grid-template-columns:1fr}.nx-co .nx-star{width:84px;height:84px;top:-40px}.nx-co .nx-star b{font-size:8px}}
+    </style>
+    <section class="nx-co" id="contact" aria-labelledby="nx-co-h">
+      <span class="nx-sp" style="width:40px;height:40px;left:6%;bottom:12%;fill:#121311"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
+      <div class="nx-co-in">
+        <div class="nx-co-l">
+          <span class="nx-eye">Let’s talk</span>
+          <h2 class="nx-h" id="nx-co-h">Got a project <span class="v">in mind?</span><span class="nx-star"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0l7 18 17-10-3 20 20-1-13 15 17 10-19 7 9 18-20-4-1 20-14-14-14 14-1-20-20 4 9-18-19-7 17-10L5 27l20 1-3-20 17 10z"/></svg><b>Say<br>hello</b></span></h2>
+          <p>Tell me what you’re working on. Even if it’s just an idea, I’d love to hear it.</p>
         </div>
-        <div class="gr-contact-r" data-form="enquiry" style="width:54%;background:#121311;border-radius:3px;padding:40px 38px;">
-          <div class="gr-form" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
-            <div><label for="h-name" style="font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9a9a91;margin-bottom:8px;;display:block">Name *</label><input id="h-name" required class="gr-fld grx-focus7" data-label="Name" style="width:100%;height:42px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#f4f3ee;font-family:'Archivo',sans-serif;font-size:15px;outline:none;"></div>
-            <div><label for="h-biz" style="font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9a9a91;margin-bottom:8px;;display:block">Business Name</label><input id="h-biz" class="gr-fld grx-focus7" data-label="Business Name" style="width:100%;height:42px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#f4f3ee;font-family:'Archivo',sans-serif;font-size:15px;outline:none;"></div>
-            <div><label for="h-email" style="font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9a9a91;margin-bottom:8px;;display:block">Email Address *</label><input id="h-email" required type="email" class="gr-fld grx-focus7" data-label="Email" style="width:100%;height:42px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#f4f3ee;font-family:'Archivo',sans-serif;font-size:15px;outline:none;"></div>
-            <div><label for="h-type" style="font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9a9a91;margin-bottom:8px;;display:block">Project Type</label><select id="h-type" class="gr-fld" data-label="Project Type" style="width:100%;height:42px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#f4f3ee;font-family:'Archivo',sans-serif;font-size:15px;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#cdf23a 50%),linear-gradient(135deg,#cdf23a 50%,transparent 50%);background-position:calc(100% - 12px) 19px,calc(100% - 7px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;"><option value="" style="background:#121311">Choose one</option><option style="background:#121311">Hand-coded website</option><option style="background:#121311">Shopify, Squarespace or Wix website</option><option style="background:#121311">SEO</option><option style="background:#121311">Social media support</option><option style="background:#121311">Web app</option><option style="background:#121311">Something else</option></select></div>
-            <div style="grid-column:1 / -1;"><label for="h-budget" style="font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9a9a91;margin-bottom:8px;;display:block">Budget Range</label><select id="h-budget" class="gr-fld" data-label="Budget Range" style="width:100%;height:42px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#f4f3ee;font-family:'Archivo',sans-serif;font-size:15px;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#cdf23a 50%),linear-gradient(135deg,#cdf23a 50%,transparent 50%);background-position:calc(100% - 12px) 19px,calc(100% - 7px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;"><option value="" style="background:#121311">Choose one</option><option style="background:#121311">Under £500</option><option style="background:#121311">£500 to £1,000</option><option style="background:#121311">£1,000 to £2,500</option><option style="background:#121311">£2,500 or more</option><option style="background:#121311">Not sure yet</option></select></div>
-            <div style="grid-column:1 / -1;"><label for="h-msg" style="font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9a9a91;margin-bottom:8px;;display:block">Message *</label><textarea id="h-msg" required class="gr-fld grx-focus7" data-label="Message" style="width:100%;height:70px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#f4f3ee;font-family:'Archivo',sans-serif;font-size:15px;outline:none;resize:none;padding:6px 0;"></textarea></div>
+        <div class="nx-fold"><div class="gr-contact-r" data-form="enquiry">
+          <div class="gr-form">
+            <div><label for="h-name">Name *</label><input id="h-name" required class="gr-fld grx-focus7" data-label="Name"></div>
+            <div><label for="h-biz">Business Name</label><input id="h-biz" class="gr-fld grx-focus7" data-label="Business Name"></div>
+            <div><label for="h-email">Email Address *</label><input id="h-email" required type="email" class="gr-fld grx-focus7" data-label="Email"></div>
+            <div><label for="h-type">Project Type</label><select id="h-type" class="gr-fld" data-label="Project Type"><option value="">Choose one</option><option>Hand-coded website</option><option>Shopify, Squarespace or Wix website</option><option>SEO</option><option>Social media support</option><option>Web app</option><option>Something else</option></select></div>
+            <div><label for="h-budget">Budget Range</label><select id="h-budget" class="gr-fld" data-label="Budget Range"><option value="">Choose one</option><option>Under £500</option><option>£500 to £1,000</option><option>£1,000 to £2,500</option><option>£2,500 or more</option><option>Not sure yet</option></select></div>
+            <div><label for="h-msg">Message *</label><textarea id="h-msg" required class="gr-fld grx-focus7" data-label="Message"></textarea></div>
           </div>
-          <span data-action="send" role="button" tabindex="0" style="display:inline-block;margin-top:28px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#121311;background:#cdf23a;padding:14px 30px;border-radius:2px;cursor:pointer;">→ Send Enquiry</span>
-          <div class="gr-status" style="display:none;margin-top:16px;font-size:13px;font-weight:600;line-height:1.5;color:#cdf23a;"></div>
-          <p class="gr-formnote" style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:#9a9a91;">I’ll only use your details to reply to you. <a href="privacy.html" style="color:#f4f3ee;border-bottom:1px solid currentColor;">Privacy policy</a></p>
-        </div>
+          <span data-action="send" role="button" tabindex="0">Send my enquiry</span>
+          <div class="gr-status"></div>
+          <p class="gr-formnote">I’ll only use your details to reply to you. <a href="privacy.html">Privacy policy</a></p>
+        </div></div>
       </div>
-    </div>
+    </section>
 
     <!-- FOOTER -->
     <footer class="gr-footer" style="background:#121311;padding:72px 52px 36px;border-top:1px solid rgba(255,255,255,.08);">
