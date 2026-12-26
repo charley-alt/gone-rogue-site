@@ -306,6 +306,9 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     <!-- ABOUT (cut-out stickers + scroll reveal) -->
     <style>
     .ga{position:relative;overflow:hidden;background:#121311;color:#f4f3ee;padding:clamp(70px,8vw,120px) max(5vw,16px) 0;text-align:center;isolation:isolate}
+    .ga-bg{position:absolute;left:0;right:0;bottom:clamp(60px,10vw,150px);z-index:0;pointer-events:none;user-select:none;overflow:visible}
+    .ga-bg span{display:block;white-space:nowrap;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-size:19.5vw;line-height:.8;letter-spacing:-.045em;text-transform:uppercase;color:rgba(244,243,238,.07);transform:rotate(-6deg) scale(1.04)}
+    @media (min-width:1440px){.ga-bg span{font-size:281px}}
     .ga-in{position:relative;z-index:2;max-width:860px;margin:0 auto}
     .ga-eye{display:block;margin-bottom:22px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#cdf23a}
     .ga h2{margin:0 0 34px;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(44px,6vw,88px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
@@ -341,6 +344,7 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     @media (prefers-reduced-motion:reduce){.ga-bob,.ga-c2 .ga-logo,.ga-spark{animation:none}.ga-w{color:#f4f3ee}.ga-hl{color:#cdf23a}}
     </style>
     <section class="ga" id="ga" aria-labelledby="ga-h">
+      <div class="ga-bg" aria-hidden="true"><span>Who I am</span></div>
       <div class="ga-in">
         <span class="ga-eye">The human behind it</span>
         <h2 id="ga-h">Hi, I’m <span>Charley.</span></h2>
@@ -595,7 +599,7 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
         </div>
       </div>
       <div class="gr-ft-base" style="margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:#9a9a91;">
-        <span>© <span id="gr-year">2026</span> Gone Rogue Web Design Ltd. Registered in England and Wales, company number 14673750. Registered office: 58 Lower Horse Park, Chivenor, Barnstaple, EX31 4GB.</span>
+        <span>© <span id="gr-year">2026</span> Gone Rogue Web Design Ltd. Registered in England and Wales, company number 14673750.</span>
         <span style="display:inline-flex;gap:20px;flex-wrap:wrap;"><a class="grx-hover8" href="privacy.html" style="color:#9a9a91;">Privacy policy</a><a class="grx-hover8" href="terms.html" style="color:#9a9a91;">Terms &amp; conditions</a></span>
       </div>
     </footer>
@@ -603,5 +607,6 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
   </div>
 </div>
 <script src="assets/site.js?v=20261223" defer></script>
+<script src="assets/nolines.js?v=1" defer></script>
 </body>
 </html>

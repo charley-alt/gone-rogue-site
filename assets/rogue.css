@@ -51,3 +51,29 @@
 .sv-fold span:first-child{color:#ff3d9a!important}
 @media (max-width:768px){.sv-fold,.sv-fold.sv-good{rotate:0deg}.sv-fold{margin-top:52px}}
 .rg .gr-faq{position:relative;z-index:2}
+/* flip cards (Why HTML etc) */
+.hx-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px);margin-top:56px;perspective:1400px}
+.hx-card{position:relative;min-height:300px;cursor:pointer;outline:none;rotate:var(--r);transition:rotate .3s}
+.hx-card:hover,.hx-card:focus-visible{rotate:0deg}
+.hx-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.hx-card.on .hx-in{transform:rotateY(180deg)}
+@media (hover:hover){.hx-card:hover .hx-in{transform:rotateY(180deg)}}
+.hx-f,.hx-b{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:32px 30px;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 26px 44px -22px rgba(0,0,0,.7)}
+.hx-f{background:var(--bg);color:#121311}
+.hx-f h3{margin:0;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(28px,2.8vw,40px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+.hx-f span{align-self:flex-start;padding:8px 14px;border-radius:999px;border:1.5px solid #121311;font:800 11px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.hx-b{background:#fbfaf6;color:#22231e;transform:rotateY(180deg);justify-content:center}
+.hx-b p{margin:0;font-size:16px;line-height:1.7}
+.hx-b a{color:#121311;font-weight:800}
+.hx-card:focus-visible .hx-f{outline:3px solid #cdf23a;outline-offset:4px}
+@media (max-width:860px){.hx-row{grid-template-columns:1fr}.hx-card{min-height:240px}}
+@media (prefers-reduced-motion:reduce){.hx-in{transition:none}}
+/* guide and insight cards */
+.rg .gr-guide-card{border:0!important;border-radius:24px!important;padding:32px 30px!important;box-shadow:0 22px 40px -26px rgba(18,19,17,.5);rotate:-1deg;transition:rotate .3s,translate .3s!important}
+.rg .gr-guide-card:nth-child(even){rotate:1.1deg}
+.rg .gr-guide-card:nth-child(3n){rotate:.4deg}
+.rg .gr-guide-card:hover{rotate:0deg;translate:0 -6px;transform:none}
+.rg .gr-guides{gap:30px!important}
+.rg .gr-panel .lede{margin:0 0 40px}
+.rg .gr-guide-card .r{display:inline-flex;align-self:flex-start;padding:10px 18px;border-radius:999px;background:#121311;color:#cdf23a}
+@media (max-width:760px){.rg .gr-guide-card,.rg .gr-guide-card:nth-child(n){rotate:0deg}}
