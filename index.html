@@ -283,30 +283,85 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
       </div>
     </div>
 
-    <!-- SERVICES -->
-    <div data-reveal="" class="gr-serv" style="display:flex;background:#f4f3ee;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div class="gr-serv-label" style="width:230px;display:flex;align-items:center;justify-content:center;border-right:1px solid #d6d4cb;">
-        <div class="gr-serv-labeltext" style="writing-mode:vertical-rl;transform:rotate(180deg);font-weight:900;font-size:100px;letter-spacing:-.03em;text-transform:uppercase;color:#121311;line-height:1;">Services</div>
-      </div>
-      <div class="gr-serv-body" style="flex:1;padding:84px 52px;">
-        <div style="font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#6b6b62;margin-bottom:34px;">What I do</div>
-        <div style="border-top:1px solid #cfcdc3;">
-          <div class="gr-svc-row grx-hover5" style="display:flex;align-items:flex-start;justify-content:space-between;gap:40px;padding:34px 0;border-bottom:1px solid #cfcdc3;transition:padding-left .3s ease;">
-            <div style="flex:1;"><h3 style="margin:0 0 10px;font-weight:800;font-size:30px;text-transform:uppercase;color:#121311;letter-spacing:-.01em;">Websites</h3><p style="margin:0;max-width:580px;font-size:15px;line-height:1.7;color:#54544c;">A proper website that looks great, works on every device and makes people want to get in touch. Hand-coded in HTML for speed, or built on Shopify, Squarespace or Wix if that suits you better.</p></div>
-          </div>
-          <div class="gr-svc-row grx-hover5" style="display:flex;align-items:flex-start;justify-content:space-between;gap:40px;padding:34px 0;border-bottom:1px solid #cfcdc3;transition:padding-left .3s ease;">
-            <div style="flex:1;"><h3 style="margin:0 0 10px;font-weight:800;font-size:30px;text-transform:uppercase;color:#121311;letter-spacing:-.01em;"><a href="seo.html">SEO</a></h3><p style="margin:0;max-width:580px;font-size:15px;line-height:1.7;color:#54544c;">Get found when local customers search for what you do, on Google and Google Maps. Done for you, in plain English.</p></div>
-          </div>
-          <div class="gr-svc-row grx-hover5" style="display:flex;align-items:flex-start;justify-content:space-between;gap:40px;padding:34px 0;border-bottom:1px solid #cfcdc3;transition:padding-left .3s ease;">
-            <div style="flex:1;"><h3 style="margin:0 0 10px;font-weight:800;font-size:30px;text-transform:uppercase;color:#121311;letter-spacing:-.01em;">Social Media Support</h3><p style="margin:0;max-width:580px;font-size:15px;line-height:1.7;color:#54544c;">Graphics and templates that keep your social presence looking consistent and professional, even when you’re doing it yourself.</p></div>
-          </div>
-          <div class="gr-svc-row grx-hover5" style="display:flex;align-items:flex-start;justify-content:space-between;gap:40px;padding:34px 0;border-bottom:1px solid #cfcdc3;transition:padding-left .3s ease;">
-            <div style="flex:1;"><h3 style="margin:0 0 10px;font-weight:800;font-size:30px;text-transform:uppercase;color:#121311;letter-spacing:-.01em;"><a href="web-apps.html">Web Apps</a></h3><p style="margin:0;max-width:580px;font-size:15px;line-height:1.7;color:#54544c;">Private member areas, course portals and client tools that install on a phone like an app. For when a website isn’t enough.</p></div>
-          </div>
+    <!-- SERVICES (stacking folders) -->
+    <style>
+    .gr-page{overflow-x:clip!important}
+    .gs{background:#ecebe4;color:#121311;padding:clamp(80px,9vw,130px) max(5vw,16px) clamp(60px,8vw,110px)}
+    .gs-in{max-width:1180px;margin:0 auto}
+    .gs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;margin-bottom:70px}
+    .gs h2{position:relative;margin:0;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(44px,6vw,88px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+    .gs h2 .v,.gs h3 .v{display:block;font-family:Valentino,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:#5d6b10}
+    .gs h2 .gx-st{position:absolute;width:56px;height:56px;right:-64px;top:-18px;fill:#121311;animation:gxspin 14s linear infinite}
+    .gs-eye{display:block;margin-bottom:18px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#5d6b10}
+    .gs-head p{max-width:480px;margin:0;font-size:16px;line-height:1.7;color:#33332e}
+    .gx-st svg{display:block;width:100%;height:100%}
+    @keyframes gxspin{to{transform:rotate(360deg)}}
+    .gx-frame{background:#f4f3ee;border-radius:12px;padding:22px 6px 6px;position:relative}
+    .gx-dots{position:absolute;top:8px;left:10px;display:flex;gap:4px}.gx-dots i{width:6px;height:6px;border-radius:50%;background:#c9c7bd}
+    .gx-frame img{display:block;width:100%;height:auto;aspect-ratio:900/478;object-fit:cover;object-position:top;border-radius:7px}
+    .gs-list-wrap{list-style:none;margin:0;padding:0}
+    .gs-item{position:sticky;top:calc(120px + var(--i) * 16px);margin-bottom:22vh}
+    .gs-item:last-child{margin-bottom:0}
+    .gs-card{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:440px;padding:clamp(56px,5vw,72px) clamp(26px,4vw,56px) clamp(30px,4vw,50px);background:var(--bg);color:var(--fg);border-radius:22px;transform:rotate(var(--r));box-shadow:0 -8px 30px -12px rgba(18,19,17,.35)}
+    .gs-tab{position:absolute;left:calc(var(--i) * 18%);bottom:100%;padding:13px 22px 9px;background:var(--bg);border-radius:14px 14px 0 0;font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .gs-item:first-child .gs-card{border-top-left-radius:0}
+    .gs-tab::before{content:"";position:absolute;right:100%;bottom:0;width:22px;height:22px;background:radial-gradient(circle at 0 0,transparent 21px,var(--bg) 22px)}
+    .gs-item:first-child .gs-tab::before{display:none}
+    .gs-tab::after{content:"";position:absolute;left:100%;bottom:0;width:22px;height:22px;background:radial-gradient(circle at 100% 0,transparent 21px,var(--bg) 22px)}
+    .gs h3{margin:0 0 18px;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(38px,4.8vw,68px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+    .gs h3 .v{color:inherit;font-size:.78em;margin-top:.06em}
+    .gs-l p{margin:0 0 14px;font-size:16px;line-height:1.7;opacity:.85;max-width:470px}
+    .gs-l .gs-pr{font-weight:800;opacity:1}
+    .gs-go{display:inline-flex;align-items:center;min-height:50px;margin-top:8px;padding:14px 26px;border-radius:999px;background:var(--fg);color:var(--bg);font:800 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .2s}
+    .gs-go:hover{transform:rotate(-2deg) scale(1.04)}
+    .gs-go:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+    .gs-shot{margin:0;transform:rotate(3deg)}
+    .gs-shot .gx-frame{box-shadow:0 26px 50px -22px rgba(0,0,0,.55)}
+    .gs-shot figcaption{display:inline-block;margin-top:12px;padding:7px 12px;border-radius:999px;background:#121311;color:#cdf23a;font:800 11px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    .gs-list{list-style:none;margin:0;padding:0}
+    .gs-list li{display:flex;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1.5px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent);font-size:clamp(17px,1.6vw,21px);font-weight:600;line-height:1.35}
+    .gs-list li::before{content:"✦";flex:none;font-size:.8em}
+    .gs-foot{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center;margin-top:70px;font-size:15px;color:#33332e}
+    .gs-foot a{color:#121311;font-weight:800}
+    @media (max-width:860px){
+      .gs-item{position:relative;top:auto;margin-bottom:76px}
+      .gs-tab{left:calc(var(--i) * 9%)}
+      .gs-card{grid-template-columns:1fr;min-height:0;transform:rotate(calc(var(--r) * .5))}
+      .gs h2 .gx-st{right:-10px;top:-46px;width:40px;height:40px}
+    }
+    </style>
+    <section class="gs" id="services" aria-labelledby="gs-h">
+      <div class="gs-in">
+        <div class="gs-head">
+          <div><span class="gs-eye">Services</span><h2 id="gs-h">What I do.</h2></div>
+          <p>I design and build websites and web apps for small businesses in North Devon and right across the UK. Fast, professional websites that get you found on Google and turn visitors into enquiries, and custom web apps for member areas, course portals and client tools when a website isn’t enough.</p>
         </div>
-        <a href="services.html" class="grx-hover6" style="display:inline-flex;align-items:center;gap:10px;margin-top:40px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#121311;background:#cdf23a;padding:15px 30px;border-radius:2px;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;">Explore All Services <span style="font-size:15px;">→</span></a>
+        <ol class="gs-list-wrap">
+          <li class="gs-item" style="--i:0"><article class="gs-card" style="--bg:#cdf23a;--fg:#121311;--r:-2deg">
+            <span class="gs-tab">Websites</span>
+            <div class="gs-l"><h3>Websites<span class="v">that work.</span></h3><p>A proper website that looks great, works on every device and makes people want to get in touch. Hand-coded in HTML for speed, or built on Shopify, Squarespace or Wix if you’d rather update it yourself.</p><p class="gs-pr">Single-page and Wix starter sites from £400. HTML websites from £850.</p><a class="gs-go" href="services.html">See website options</a></div>
+            <div class="gs-r"><figure class="gs-shot"><div class="gx-frame"><span class="gx-dots"><i></i><i></i><i></i></span><img src="assets/work/wavehouse-900.webp" alt="The Wave House website" width="900" height="478" loading="lazy" decoding="async"></div><figcaption>The Wave House</figcaption></figure></div>
+          </article></li><li class="gs-item" style="--i:1"><article class="gs-card" style="--bg:#fbfaf6;--fg:#121311;--r:1.5deg">
+            <span class="gs-tab">Local SEO</span>
+            <div class="gs-l"><h3>Local SEO<span class="v">done for you.</span></h3><p>Get found when local customers search for what you do, on Google and Google Maps. In plain English, with no jargon and no mail shots.</p><p class="gs-pr">From £125 a month.</p><a class="gs-go" href="seo.html">See how SEO works</a></div>
+            <div class="gs-r"><ul class="gs-list"><li>Google Business Profile setup and posts</li><li>New and improved local pages</li><li>Technical and speed fixes</li><li>A plain-English monthly update</li></ul></div>
+          </article></li><li class="gs-item" style="--i:2"><article class="gs-card" style="--bg:#121311;--fg:#f4f3ee;--r:-1.5deg">
+            <span class="gs-tab">Social media</span>
+            <div class="gs-l"><h3>Social media<span class="v">support.</span></h3><p>Graphics and templates that keep your social presence looking consistent and professional, even when you’re doing it yourself.</p><p class="gs-pr">From £95 a month.</p><a class="gs-go" href="services.html">See all services</a></div>
+            <div class="gs-r"><ul class="gs-list"><li>Branded post templates</li><li>Graphics for offers, events and news</li><li>Profile and cover images</li><li>Content that matches your website</li></ul></div>
+          </article></li><li class="gs-item" style="--i:3"><article class="gs-card" style="--bg:#d6d4cb;--fg:#121311;--r:2deg">
+            <span class="gs-tab">Web apps</span>
+            <div class="gs-l"><h3>Web apps<span class="v">for when a website isn’t enough.</span></h3><p>Private member areas, course portals and client tools that install on a phone like an app, built around how your business actually works.</p><p class="gs-pr">From £1,250.</p><a class="gs-go" href="web-apps.html">See web apps</a></div>
+            <div class="gs-r"><figure class="gs-shot"><div class="gx-frame"><span class="gx-dots"><i></i><i></i><i></i></span><img src="assets/work/sauna-900.webp" alt="The Sauna Corner website" width="900" height="478" loading="lazy" decoding="async"></div><figcaption>The Sauna Corner</figcaption></figure></div>
+          </article></li><li class="gs-item" style="--i:4"><article class="gs-card" style="--bg:#cdf23a;--fg:#121311;--r:-1deg">
+            <span class="gs-tab">Care plans</span>
+            <div class="gs-l"><h3>Care plans<span class="v">looked after.</span></h3><p>Launching a website is the start, not the end. A care plan keeps it checked, updated and ticking over, so you can get on with running your business.</p><p class="gs-pr">From £29 a month. Cancel with a month’s notice.</p><a class="gs-go" href="care-plans.html">See care plans</a></div>
+            <div class="gs-r"><ul class="gs-list"><li>Monthly check that everything works</li><li>Small changes each month</li><li>Domain and hosting renewal reminders</li><li>Speed and security check</li></ul></div>
+          </article></li>
+        </ol>
+        <div class="gs-foot"><span>Every project gets a fixed quote before anything starts.</span><a href="pricing.html">See full pricing</a><a href="services.html">Explore all services</a></div>
       </div>
-    </div>
+    </section>
 
     <!-- PROCESS -->
     <div data-reveal="" id="how-it-works" class="gr-proc gr-pad" style="background:#121311;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
