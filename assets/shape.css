@@ -1,0 +1,6 @@
+/* One corner style site-wide: buttons are pills, boxes are 22px */
+html body .wy-card.wy-card,html body .nx-step.nx-step,html body .hx-f.hx-f,html body .hx-b.hx-b,html body .sw-step.sw-step,html body .nx-rv.nx-rv,html body .gr-pr.gr-pr,html body .nd-note.nd-note,html body .gr-contact-r.gr-contact-r,html body .sv-local.sv-local,html body .gr-dk-card.gr-dk-card,html body .cr-card.cr-card,html body .gx-frame.gx-frame,html body .gr-nm-win.gr-nm-win,html body .sq-card.sq-card,html body .cs-win.cs-win,html body .pf-win.pf-win,html body .cr-browser.cr-browser,html body .gr-guide-card.gr-guide-card,html body .rg-card.rg-card,html body .gr-mc.gr-mc,html body .gr-cat.gr-cat,html body .mk-rev.mk-rev,html body .gr-lp-svc.gr-lp-svc{border-radius:22px!important}
+html body .hx-m .hx-f.hx-f,html body .hx-m .hx-b.hx-b{border-radius:22px!important}
+html body .rg-pill.rg-pill,html body .hx-btn.hx-btn,html body .hx-cta.hx-cta{border-radius:999px!important}
+
+html body .nx-fold.nx-fold{border-radius:0 22px 22px 22px!important}
