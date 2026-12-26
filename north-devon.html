@@ -96,7 +96,7 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
 <style>.gr-ndind span{transition:color .2s}.gr-ndind:hover span:nth-child(2),.gr-ndind:focus-visible span:nth-child(2){color:#ff3d9a !important}</style>
 <style>.gr-ndwork{transition:transform .2s,border-color .2s}.gr-ndwork:hover,.gr-ndwork:focus-visible{transform:translateY(-2px)}@media (prefers-reduced-motion:reduce){.gr-ndwork:hover{transform:none}}</style>
 <style>@media (max-width:760px){.gr-ndfeature{grid-template-columns:1fr!important}.gr-ndfeature img{height:auto!important}}</style><style>.gr-faq details{border-top:1px solid #d6d4cb}.gr-faq details:last-child{border-bottom:1px solid #d6d4cb}.gr-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-size:18px;font-weight:800;color:#121311}.gr-faq summary::-webkit-details-marker{display:none}.gr-faq summary::after{content:'+';font-family:'Valentino',serif;font-style:italic;font-size:34px;line-height:1;color:#ff3d9a;transition:transform .25s}.gr-faq details[open] summary::after{transform:rotate(45deg)}.gr-faq details p{margin:0 0 24px;max-width:760px;font-size:16px;line-height:1.8;color:#3d3d38}.gr-faq summary:focus-visible{outline:2px solid #121311;outline-offset:4px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://www.goneroguewebdesign.co.uk/north-devon#faq", "mainEntity": [{"@type": "Question", "name": "Are you a web designer based in North Devon?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I’m Charley, a one-woman web design business based right here in North Devon. I design and build websites for local businesses, and I’m happy to meet in person, usually at The Wave House in Chivenor."}}, {"@type": "Question", "name": "Do you work with businesses in Barnstaple, Bideford and Braunton?", "acceptedAnswer": {"@type": "Answer", "text": "All the time. I work with businesses in Barnstaple, Bideford, Braunton, Ilfracombe, Croyde and Woolacombe, plus the villages in between. I also do local SEO, so people searching in your town can actually find you."}}, {"@type": "Question", "name": "Do you host websites?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The HTML websites I build are hosted on Cloudflare, which is fast, secure and often free for small business sites. Your domain name stays in your name, usually £10 to £20 a year. Shopify, Squarespace and Wix sites are hosted by the platform. If you’d rather not think about renewals at all, my website care plans keep an eye on them for you."}}, {"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "Single-page and Wix starter sites start from £400, and HTML websites start from £850. You get a fixed quote before anything starts, and you can pay 50/50 or spread it over 4 months. See my pricing for the full breakdown."}}, {"@type": "Question", "name": "Will you look after my website after it launches?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An hour of changes after launch is included. After that you can send changes as you need them, or let one of my website care plans keep everything checked, updated and ticking over."}}]}</script>
-<link rel="stylesheet" href="assets/rogue.css?v=20261226e">
+<link rel="stylesheet" href="assets/rogue.css?v=20261226h">
 </head>
 <body data-sticker="Based in<br>North<br>Devon">
 <div class="gr-page" style="min-height:100vh;font-family:'Archivo',sans-serif;overflow-x:hidden;">
@@ -164,24 +164,41 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
       </div>
     </div>
 
-    <!-- WHY LOCAL (cream) -->
-    <div data-reveal="" class="gr-pad" style="background:#f4f3ee;padding:92px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div style="font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#6b6b62;margin-bottom:24px;">Why local</div>
-      <h2 class="gr-h2" style="margin:0;max-width:1000px;font-weight:900;font-size:43px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;color:#121311;">Your neighbour, <span style="font-family:'Valentino',serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.39em;margin-left:.22em">not an agency.</span></h2>
-      <div class="gr-2col" style="display:flex;gap:64px;margin-top:42px;">
-        <p style="flex:1;margin:0;font-size:17px;line-height:1.8;color:#3d3d38;">When someone in Barnstaple searches for a café, a plumber or a surf lesson, you want to be the business that comes up first. That means a website that loads fast, says clearly what you do and where you are, and gives Google every reason to show you.</p>
-        <p style="flex:1;margin:0;font-size:17px;line-height:1.8;color:#3d3d38;">I know how North Devon works: busy summers, quieter winters, and customers who are often searching on their phone from the beach car park. You get one designer from start to finish, and someone local you can actually get hold of. Happy to meet in person too, usually at Wave House in Chivenor.</p>
+    <!-- WHY LOCAL (sticker style) -->
+    <style>
+    .nd-why{position:relative;overflow:hidden;background:#f4f3ee;color:#121311;padding:clamp(80px,9vw,130px) max(5vw,16px);text-align:center}
+    .nd-eye{display:block;margin-bottom:18px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff3d9a}
+    .nd-why h2{margin:0;font-weight:900;font-size:clamp(40px,6vw,88px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+    .nd-why h2 span{display:block;font-family:Valentino,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:#ff3d9a;font-size:1.15em;line-height:.9}
+    .nd-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,50px);max-width:1080px;margin:56px auto 0;text-align:left}
+    .nd-note{margin:0;padding:34px 32px;border-radius:24px;background:#fbfaf6;font-size:17px;line-height:1.75;color:#2a2a26;box-shadow:0 22px 40px -26px rgba(18,19,17,.5);rotate:-1.4deg;transition:rotate .3s}
+    .nd-note+.nd-note{rotate:1.3deg;background:#cdf23a;color:#121311}
+    .nd-note:hover{rotate:0deg}
+    .nd-pill{display:inline-block;margin-top:46px;padding:14px 26px;border-radius:999px;background:#121311;color:#cdf23a;font:800 14px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;rotate:-3deg}
+    .nd-sp{position:absolute;width:44px;height:44px;right:9%;top:14%;fill:#ff3d9a;animation:rgpulse 3.4s ease-in-out infinite}.nd-sp svg{display:block;width:100%;height:100%}
+    .nd-sp2{width:28px;height:28px;right:auto;left:8%;top:auto;bottom:18%;fill:#121311;animation-delay:-1.5s}
+    @media (max-width:760px){.nd-notes{grid-template-columns:1fr}.nd-note,.nd-note+.nd-note{rotate:0deg}}
+    @media (prefers-reduced-motion:reduce){.nd-sp{animation:none}}
+    </style>
+    <section class="nd-why" aria-labelledby="nd-why-h">
+      <span class="nd-sp" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="nd-sp nd-sp2" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
+      <span class="nd-eye">Why local</span>
+      <h2 id="nd-why-h">Your neighbour, <span>not an agency.</span></h2>
+      <div class="nd-notes">
+        <p class="nd-note">When someone in Barnstaple searches for a café, a plumber or a surf lesson, you want to be the business that comes up first. That means a website that loads fast, says clearly what you do and where you are, and gives Google every reason to show you.</p>
+        <p class="nd-note">I know how North Devon works: busy summers, quieter winters, and customers who are often searching on their phone from the beach car park. You get one designer from start to finish, and someone local you can actually get hold of. Happy to meet in person too, usually at The Wave House in Chivenor.</p>
       </div>
-    </div>
+      <span class="nd-pill">Meet me at The Wave House</span>
+    </section>
 
     <div id="services"></div>
     
     <div data-reveal="" class="gr-pad" style="background:#121311;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div style="display:flex;align-items:baseline;gap:18px;margin-bottom:26px;"><span style="flex:1;height:1px;background:rgba(255,255,255,.14);"></span></div>
+      
       <h2 class="gr-h2" style="margin:0;font-weight:900;font-size:46px;line-height:.96;letter-spacing:-.02em;text-transform:uppercase;color:#f4f3ee;">Websites</h2>
       <div style="max-width:780px;margin-top:26px;"><p style="margin:0 0 18px;font-size:17px;line-height:1.8;color:#b9b9b1;">Every site I build is designed from scratch, never from a template. Choose a hand-coded HTML site with no page builder and no monthly platform fees, or a Shopify, Squarespace or Wix site you can manage yourself. Either way, it’s fast, secure and designed around your business and the people you want to reach.</p></div>
       <div class="gr-2col" style="display:flex;gap:64px;margin-top:30px;align-items:flex-start;">
-        <div style="flex:1.4;"><div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#cdf23a;margin-bottom:8px;">What’s included</div>
+        <div class="sv-fold" style="flex:1.4;"><div class="sv-tab">What’s included</div>
 <div style="border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">Custom design built around your brand</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">Mobile-first, so it works on every phone and tablet</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">Fast, secure hosting</span></div>
@@ -189,7 +206,7 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
 <div style="border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">On-page SEO built in from day one</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">Launch support and a walkthrough</span></div>
         </div>
-        <div style="flex:1;"><div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#cdf23a;margin-bottom:8px;">Good for</div>
+        <div class="sv-fold sv-good" style="flex:1;"><div class="sv-tab">Good for</div>
 <div style="border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#9a9a91;font-size:13px;line-height:1.6;">✦</span><span style="font-size:15px;color:#d9d9d2;">New North Devon businesses needing a first website</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#9a9a91;font-size:13px;line-height:1.6;">✦</span><span style="font-size:15px;color:#d9d9d2;">Businesses stuck with a slow or dated template site</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#9a9a91;font-size:13px;line-height:1.6;">✦</span><span style="font-size:15px;color:#d9d9d2;">Seasonal businesses that need to be found when visitors arrive</span></div>
@@ -211,18 +228,18 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     </div>
     
     <div data-reveal="" class="gr-pad" style="background:#f4f3ee;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div style="display:flex;align-items:baseline;gap:18px;margin-bottom:26px;"><span style="flex:1;height:1px;background:#d6d4cb;"></span></div>
+      
       <h2 class="gr-h2" style="margin:0;font-weight:900;font-size:46px;line-height:.96;letter-spacing:-.02em;text-transform:uppercase;color:#121311;">Local SEO</h2>
       <div style="max-width:780px;margin-top:26px;"><p style="margin:0 0 18px;font-size:17px;line-height:1.8;color:#3d3d38;">A great website only works if people can find it. Local SEO gets you showing up when people nearby search for what you do, on Google and Google Maps.</p><p style="margin:0 0 18px;font-size:17px;line-height:1.8;color:#3d3d38;">I focus on the searches that actually bring customers through your door, from “surf school Croyde” to “electrician Barnstaple”.</p></div>
       <div class="gr-2col" style="display:flex;gap:64px;margin-top:30px;align-items:flex-start;">
-        <div style="flex:1.4;"><div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ff3d9a;margin-bottom:8px;">What’s included</div>
+        <div class="sv-fold" style="flex:1.4;"><div class="sv-tab">What’s included</div>
 <div style="border-top:1px solid #d6d4cb;display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#ff3d9a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#3d3d38;">Keyword research for local searches</span></div>
 <div style="border-top:1px solid #e0ded5;display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#ff3d9a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#3d3d38;">Page titles, descriptions and structured data</span></div>
 <div style="border-top:1px solid #e0ded5;display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#ff3d9a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#3d3d38;">Google Business Profile setup and optimisation</span></div>
 <div style="border-top:1px solid #e0ded5;display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#ff3d9a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#3d3d38;">Location and service pages for the towns you cover</span></div>
 <div style="border-top:1px solid #e0ded5;border-bottom:1px solid #e0ded5;display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#ff3d9a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#3d3d38;">Ongoing monthly SEO to keep you climbing</span></div>
         </div>
-        <div style="flex:1;"><div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ff3d9a;margin-bottom:8px;">Good for</div>
+        <div class="sv-fold sv-good" style="flex:1;"><div class="sv-tab">Good for</div>
 <div style="border-top:1px solid #d6d4cb;display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#b0ae9f;font-size:13px;line-height:1.6;">✦</span><span style="font-size:15px;color:#3d3d38;">Businesses that don’t show up on Google Maps</span></div>
 <div style="border-top:1px solid #e0ded5;display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#b0ae9f;font-size:13px;line-height:1.6;">✦</span><span style="font-size:15px;color:#3d3d38;">Tourism and hospitality competing for summer visitors</span></div>
 <div style="border-top:1px solid #e0ded5;border-bottom:1px solid #e0ded5;display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#b0ae9f;font-size:13px;line-height:1.6;">✦</span><span style="font-size:15px;color:#3d3d38;">Trades covering several towns and villages</span></div>
@@ -232,18 +249,18 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     </div>
     
     <div data-reveal="" class="gr-pad" style="background:#121311;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div style="display:flex;align-items:baseline;gap:18px;margin-bottom:26px;"><span style="flex:1;height:1px;background:rgba(255,255,255,.14);"></span></div>
+      
       <h2 class="gr-h2" style="margin:0;font-weight:900;font-size:46px;line-height:.96;letter-spacing:-.02em;text-transform:uppercase;color:#f4f3ee;">Social Media Support</h2>
       <div style="max-width:780px;margin-top:26px;"><p style="margin:0 0 18px;font-size:17px;line-height:1.8;color:#b9b9b1;">Your social channels are often the first place locals and visitors check you out. I help them look as good as your website, so your business looks consistent everywhere.</p></div>
       <div class="gr-2col" style="display:flex;gap:64px;margin-top:30px;align-items:flex-start;">
-        <div style="flex:1.4;"><div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#cdf23a;margin-bottom:8px;">What’s included</div>
+        <div class="sv-fold" style="flex:1.4;"><div class="sv-tab">What’s included</div>
 <div style="border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">Profile photo, cover and highlight graphics</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">Post templates you can edit and reuse</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">Story templates</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">Visuals for launches, events and seasonal offers</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#cdf23a;font-size:13px;line-height:1.6;">✓</span><span style="font-size:15px;color:#d9d9d2;">Help tidying up and setting up your profiles</span></div>
         </div>
-        <div style="flex:1;"><div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#cdf23a;margin-bottom:8px;">Good for</div>
+        <div class="sv-fold sv-good" style="flex:1;"><div class="sv-tab">Good for</div>
 <div style="border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#9a9a91;font-size:13px;line-height:1.6;">✦</span><span style="font-size:15px;color:#d9d9d2;">Businesses that want a consistent look across channels</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#9a9a91;font-size:13px;line-height:1.6;">✦</span><span style="font-size:15px;color:#d9d9d2;">Promoting events, openings and seasonal offers</span></div>
 <div style="border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-start;gap:12px;padding:13px 0;"><span style="color:#9a9a91;font-size:13px;line-height:1.6;">✦</span><span style="font-size:15px;color:#d9d9d2;">Owners who post themselves and want a more polished look</span></div>
@@ -251,6 +268,30 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
       </div>
       <div style="margin-top:40px;"><a class="grx-hover1" href="contact.html" style="display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#121311;background:#cdf23a;padding:16px 30px;border-radius:2px;transition:transform .25s ease;">Start your project →</a></div>
     </div>
+
+    <!-- HOW IT WORKS (fanned cards) -->
+    <style>
+    .sw{position:relative;overflow:hidden;background:#f4f3ee;color:#121311;padding:clamp(80px,9vw,130px) max(5vw,16px);text-align:center;background-image:linear-gradient(rgba(18,19,17,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(18,19,17,.06) 1px,transparent 1px);background-size:48px 48px}
+    .sw-eye{display:block;margin-bottom:18px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff3d9a}
+    .sw h2{margin:0;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(42px,6vw,88px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+    .sw h2 span{font-family:Valentino,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:#ff3d9a;font-size:1.2em;margin-left:.15em}
+    .sw-steps{list-style:none;display:flex;justify-content:center;max-width:1180px;margin:64px auto 0;padding:0}
+    .sw-step{position:relative;flex:1 1 0;max-width:380px;min-height:330px;margin:0 -8px;padding:34px 30px;border-radius:26px;background:var(--bg);color:var(--fg);text-align:left;transform:rotate(var(--r));box-shadow:0 26px 44px -24px rgba(18,19,17,.5);transition:transform .3s;z-index:calc(1 + var(--i))}
+    .sw-step:hover{transform:rotate(0) translateY(-12px) scale(1.03);z-index:5}
+    .sw-pill{display:inline-block;padding:8px 14px;border-radius:999px;border:1.5px solid currentColor;font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .sw-step h3{margin:64px 0 14px;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(24px,2.3vw,34px);overflow-wrap:anywhere;line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+    .sw-step p{margin:0;font-size:16px;line-height:1.65;opacity:.88}
+    .sw-sp{position:absolute;width:44px;height:44px;right:9%;top:16%;fill:#ff3d9a;animation:rgpulse 3.4s ease-in-out infinite}.sw-sp svg{display:block;width:100%;height:100%}
+    .sw-sp2{width:28px;height:28px;left:8%;top:auto;bottom:14%;fill:#121311;animation-delay:-1.5s}
+    @media (max-width:860px){.sw-steps{flex-direction:column;align-items:center}.sw-step{flex:none;margin:-10px 0;width:100%;min-height:0}.sw-step h3{margin-top:38px}}
+    @media (prefers-reduced-motion:reduce){.sw-sp{animation:none}.sw-step{transition:none}}
+    </style>
+    <section class="sw" aria-labelledby="sw-h">
+      <span class="sw-sp" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="sw-sp sw-sp2" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
+      <span class="sw-eye">How it works</span>
+      <h2 id="sw-h">How every project <span>works.</span></h2>
+      <ol class="sw-steps"><li class="sw-step" style="--bg:#cdf23a;--fg:#121311;--r:-5deg;--i:0"><span class="sw-pill">First up</span><h3>A proper conversation</h3><p>We start with a chat. No lengthy forms, no formal briefs. Just a conversation about your business, what you need, and what you want people to think when they land on your site or see your brand.</p></li><li class="sw-step" style="--bg:#121311;--fg:#f4f3ee;--r:3deg;--i:1"><span class="sw-pill">Then</span><h3>Design and development</h3><p>Once we’ve agreed on the direction, I get to work. I’ll check in with you as the project develops so there are no surprises and your feedback shapes the final result.</p></li><li class="sw-step" style="--bg:#ff3d9a;--fg:#121311;--r:-2deg;--i:2"><span class="sw-pill">Finally</span><h3>Launch and beyond</h3><p>When you’re happy, we go live. I’ll walk you through everything, and if you need changes or support after launch, I’m still here.</p></li></ol>
+    </section>
 
     <!-- WHO I WORK WITH (cream) -->
     <div id="industries" data-reveal="" class="gr-pad" style="background:#f4f3ee;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
@@ -335,6 +376,6 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
   </div>
 </div>
 <script src="assets/site.js?v=20261223" defer></script>
-<script src="assets/rogue.js?v=20261226e" defer></script>
+<script src="assets/rogue.js?v=20261226h" defer></script>
 </body>
 </html>

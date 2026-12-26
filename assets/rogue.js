@@ -19,9 +19,7 @@
     hero.classList.add('rg-hero');
     if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
     var label = hero.getAttribute('data-sticker') || document.body.getAttribute('data-sticker') || 'Built<br>to be<br>seen';
-    add(hero, STAR + '<b>' + label + '</b>', 'rg-star', 'right:clamp(16px,7vw,120px);bottom:clamp(24px,5vw,60px)');
-    add(hero, SPARK, 'rg-sp', 'width:42px;height:42px;right:clamp(150px,20vw,330px);top:18%');
-    add(hero, SPARK, 'rg-sp rg-sp-c', 'width:26px;height:26px;right:clamp(60px,11vw,200px);top:38%;animation-delay:-1.4s');
+    if (false && label !== 'none') add(hero, STAR + '<b>' + label + '</b>', 'rg-star', 'right:clamp(16px,7vw,120px);bottom:clamp(24px,5vw,60px)');
   }
 
   // 2. Lime and dark sections get a couple of sparkles
@@ -54,7 +52,7 @@
   var cands = Array.prototype.slice.call(document.querySelectorAll('.gr-page div, .gr-page article, .gr-page li, .gr-page a, .gr-page details, .gr-page blockquote, .gr-page figure'));
   var cards = [];
   cands.forEach(function (el) {
-    if (el.closest('nav,footer,.gr-menu,.gr-marq,.gr-dk,.gs,.ga,form,[data-form],.gr-nm-win,.rg-star,.rg-me,.cs-wrap,.cs-hshot,.pf,.sv-fold,.sw') || el.classList.contains('rg-pill')) return;
+    if (el.closest('nav,footer,.gr-menu,.gr-marq,.gr-dk,.gs,.ga,form,[data-form],.gr-nm-win,.rg-star,.rg-me,.cs-wrap,.cs-hshot,.pf,.sv-fold,.sw,.sv-local,.sq,.pc,.nd-why') || el.classList.contains('rg-pill')) return;
     var w = el.offsetWidth, h = el.offsetHeight;
     if (w < 150 || h < 70 || w > (vw < 760 ? vw - 24 : vw * 0.72)) return;
     var cs = getComputedStyle(el);

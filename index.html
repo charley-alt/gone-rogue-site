@@ -376,6 +376,7 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     .gx-frame img{display:block;width:100%;height:auto;aspect-ratio:900/478;object-fit:cover;object-position:top;border-radius:7px}
     .gs-list-wrap{list-style:none;margin:0;padding:0}
     .gs-item{position:sticky;top:calc(120px + var(--i) * 16px);margin-bottom:22vh}
+    .gs-flat .gs-item{position:relative;top:auto;margin-bottom:80px}
     .gs-item:last-child{margin-bottom:0}
     .gs-card{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:440px;padding:clamp(56px,5vw,72px) clamp(26px,4vw,56px) clamp(30px,4vw,50px);background:var(--bg);color:var(--fg);border-radius:22px;transform:rotate(var(--r));box-shadow:0 -8px 30px -12px rgba(18,19,17,.35)}
     .gs-tab{position:absolute;left:calc(var(--i) * 18%);bottom:100%;padding:13px 22px 9px;background:var(--bg);border-radius:14px 14px 0 0;font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase}
@@ -451,7 +452,7 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     </section>
     <script>
     {
-      const eq=()=>{const cs=[...document.querySelectorAll('.gs-card')];cs.forEach(c=>c.style.minHeight='');if(innerWidth>640){const m=Math.max(...cs.map(c=>c.offsetHeight));cs.forEach(c=>c.style.minHeight=m+'px')}};eq();addEventListener('resize',eq);addEventListener('load',eq);
+      const eq=()=>{const cs=[...document.querySelectorAll('.gs-card')],W=document.getElementById('gsList');cs.forEach(c=>c.style.minHeight='');const m=Math.max(...cs.map(c=>c.offsetHeight));const fits=innerWidth>640&&m<=innerHeight-150;W&&W.classList.toggle('gs-flat',innerWidth>640&&!fits);if(fits)cs.forEach(c=>c.style.minHeight=m+'px')};eq();addEventListener('resize',eq);addEventListener('load',eq);
       const L=document.getElementById('gsList'),B=[...document.querySelectorAll('.gs-jump button')],I=[...L.children];
       const step=()=>I[0].offsetWidth+30;
       B.forEach(b=>b.addEventListener('click',()=>L.scrollTo({left:+b.dataset.i*step(),behavior:'smooth'})));

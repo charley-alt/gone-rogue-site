@@ -137,7 +137,7 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
 @media (max-width:1024px){.gr-prgrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.gr-prgrid{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/rogue.css?v=20261226e">
+<link rel="stylesheet" href="assets/rogue.css?v=20261226h">
 </head>
 <body data-sticker="No VAT<br>to add">
 <div class="gr-page" style="min-height:100vh;font-family:'Archivo',sans-serif;overflow-x:hidden;">
@@ -183,12 +183,62 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
       </div>
     </div>
 
-    <!-- PRICES (cream) -->
-    <div class="gr-pad" style="background:#f4f3ee;padding:92px 52px;">
-      <h2 class="gr-h2" style="margin:0 0 44px;font-weight:900;font-size:43px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;color:#121311;">Where prices<span style="font-family:'Valentino',serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.39em;margin-left:.22em;">start.</span></h2>
-      <div class="gr-prgrid"><div class="gr-pr"><div class="g">Websites</div><h3>HTML website</h3><div class="p"><span class="f">from</span> £850<span class="u">up to five pages</span></div><p>A hand-coded website designed around your business. Fast, secure and no platform subscription.</p><ul><li><span aria-hidden="true">✓</span>Custom design, with colour scheme and logo included</li><li><span aria-hidden="true">✓</span>Works on phones, tablets and desktops</li><li><span aria-hidden="true">✓</span>Basic SEO setup</li><li><span aria-hidden="true">✓</span>Contact and enquiry forms</li><li><span aria-hidden="true">✓</span>A walkthrough and launch support</li></ul></div><div class="gr-pr"><div class="g">Websites</div><h3>Website with booking and payments</h3><div class="p"><span class="f">from</span> £850<span class="u">plus booking setup, quoted</span></div><p>Everything in an HTML website, plus online booking and payments so customers can book and pay without a phone call.</p><ul><li><span aria-hidden="true">✓</span>Everything in an HTML website</li><li><span aria-hidden="true">✓</span>Online booking with live availability</li><li><span aria-hidden="true">✓</span>Take payments or deposits online</li><li><span aria-hidden="true">✓</span>Booking confirmations sent automatically</li></ul></div><div class="gr-pr"><div class="g">Websites</div><h3>Single-page or Wix starter website</h3><div class="p"><span class="f">from</span> £400<span class="u">plus your platform plan on Wix</span></div><p>A simple one-page website, or a starter site on Wix, for when you need to get online properly without a bigger build.</p><ul><li><span aria-hidden="true">✓</span>Custom design, not a stock template</li><li><span aria-hidden="true">✓</span>Works on phones, tablets and desktops</li><li><span aria-hidden="true">✓</span>Contact form and basic SEO setup</li><li><span aria-hidden="true">✓</span>A walkthrough so you’re confident using it</li></ul></div><div class="gr-pr"><div class="g">Ongoing</div><h3>SEO</h3><div class="p"><span class="f">from</span> £125<span class="u">a month</span></div><p>Done-for-you local SEO to get you showing up on Google and Google Maps, month after month.</p><ul><li><span aria-hidden="true">✓</span>Google Business Profile setup and posts</li><li><span aria-hidden="true">✓</span>New and improved local pages</li><li><span aria-hidden="true">✓</span>Technical and speed fixes</li><li><span aria-hidden="true">✓</span>A plain-English monthly update</li></ul></div><div class="gr-pr"><div class="g">Ongoing</div><h3>Social media support</h3><div class="p"><span class="f">from</span> £95<span class="u">a month</span></div><p>On-brand graphics and templates that keep your social media looking consistent and professional.</p><ul><li><span aria-hidden="true">✓</span>Branded post templates</li><li><span aria-hidden="true">✓</span>Graphics for offers, events and news</li><li><span aria-hidden="true">✓</span>Profile and cover images</li><li><span aria-hidden="true">✓</span>Content that matches your website</li></ul></div><div class="gr-pr"><div class="g">Bespoke</div><h3>Web apps</h3><div class="p"><span class="f">from</span> £1,250</div><p>Member areas, course portals, booking tools and client apps for when a website isn’t enough.</p><ul><li><span aria-hidden="true">✓</span>Private logins and member areas</li><li><span aria-hidden="true">✓</span>Installs on a phone like an app</li><li><span aria-hidden="true">✓</span>Built around how your business works</li><li><span aria-hidden="true">✓</span>Scoped and quoted properly before we start</li></ul></div></div>
-      <p style="margin:26px 0 0;font-size:14px;color:#6b6b62;">All prices are starting points and there’s no VAT to add, as Gone Rogue Web Design Ltd isn’t VAT registered. Your quote depends on what you need. Want the full picture? <a class="grx-hover8" href="guide-small-business-website-cost.html" style="font-weight:800;color:#121311;border-bottom:1px solid #121311;">Read my guide to website costs</a>.</p>
-    </div>
+    <!-- PRICES (chooser) -->
+    <style>
+    .pc{position:relative;background:#f4f3ee;color:#121311;padding:clamp(80px,9vw,120px) max(5vw,16px)}
+    .pc-in{max-width:1180px;margin:0 auto}
+    .pc-eye{display:block;margin-bottom:16px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff3d9a}
+    .pc h2{margin:0 0 14px;font-weight:900;font-size:clamp(40px,5.4vw,78px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+    .pc h2 span{font-family:Valentino,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:#ff3d9a;font-size:1.2em;margin-left:.15em}
+    .pc-lead{max-width:560px;margin:0 0 54px;font-size:17px;line-height:1.7;color:#33332e}
+    .pc-pick{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px)}
+    .pc-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:240px;padding:44px 34px 32px;border:0;border-radius:0 26px 26px 26px;background:#fbfaf6;color:#121311;font:inherit;cursor:pointer;box-shadow:0 26px 44px -26px rgba(18,19,17,.45);transition:transform .25s,background .25s,color .25s;margin-top:40px}
+    .pc-opt:nth-child(1){transform:rotate(-1.4deg)}.pc-opt:nth-child(2){transform:rotate(1.2deg)}
+    .pc-opt:hover{transform:rotate(0) translateY(-6px)}
+    .pc-opt::before{content:attr(data-tab);position:absolute;left:0;bottom:100%;padding:12px 20px 8px;border-radius:14px 14px 0 0;background:inherit;font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:inherit}
+    .pc-opt[aria-pressed=true]{background:#cdf23a;transform:rotate(0)}
+    .pc-opt:focus-visible{outline:3px solid #121311;outline-offset:4px}
+    .pc-opt b{display:block;font-weight:900;font-size:clamp(28px,3.2vw,44px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+    .pc-opt i{display:block;margin-top:4px;font-family:Valentino,serif;font-size:clamp(24px,2.4vw,34px);color:#ff3d9a}
+    .pc-opt span{display:block;margin-top:16px;max-width:420px;font-size:16px;line-height:1.6;color:#33332e}
+    .pc-opt em{margin-top:auto;padding-top:22px;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .pc-opt[aria-pressed=true] em::after{content:" ✓"}
+    .pc-panel{margin-top:56px;animation:pcin .4s ease}
+    .pc-panel[hidden]{display:none}
+    .pc-panel h3.pc-h{margin:0 0 26px;font-weight:900;font-size:24px;text-transform:uppercase}
+    .pc .gr-prgrid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .pc .gr-pr{border:0!important;border-radius:24px!important;box-shadow:0 22px 40px -26px rgba(18,19,17,.5)}
+    .pc .gr-pr:nth-child(odd){rotate:-.8deg}.pc .gr-pr:nth-child(even){rotate:.9deg}
+    .pc-extra{margin-top:80px}
+    .pc-sp{position:absolute;width:44px;height:44px;right:8%;top:80px;fill:#ff3d9a;animation:rgpulse 3.4s ease-in-out infinite}.pc-sp svg{display:block;width:100%;height:100%}
+    @keyframes pcin{from{opacity:0;transform:translateY(10px)}}
+    @media (max-width:760px){.pc-pick{grid-template-columns:1fr}.pc-opt,.pc-opt:nth-child(n){transform:none;min-height:0}.pc .gr-pr:nth-child(n){rotate:0deg}}
+    @media (prefers-reduced-motion:reduce){.pc-sp,.pc-panel{animation:none}}
+    </style>
+    <section class="pc" aria-labelledby="pc-h">
+      <span class="pc-sp" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span>
+      <div class="pc-in">
+        <span class="pc-eye">Where prices start</span>
+        <h2 id="pc-h">What are you <span>after?</span></h2>
+        <p class="pc-lead">Pick the kind of website you want and I’ll show you where prices start.</p>
+        <div class="pc-pick" role="group" aria-label="Choose a type of website">
+          <button type="button" class="pc-opt" data-tab="Hand-coded" aria-pressed="false" aria-controls="pc-html"><b>HTML website</b><i>built from scratch.</i><span>Fast, secure and no platform subscription. You send me changes and I make them.</span><em>Show HTML prices</em></button>
+          <button type="button" class="pc-opt" data-tab="Platform" aria-pressed="false" aria-controls="pc-plat"><b>Platform builder</b><i>Shopify, Squarespace or Wix.</i><span>Built on a platform you log into yourself, so you can update products, bookings and content.</span><em>Show platform prices</em></button>
+        </div>
+        <div class="pc-panel" id="pc-html"><h3 class="pc-h">HTML websites</h3><div class="gr-prgrid"><div class="gr-pr"><div class="g">Websites</div><h3>HTML website</h3><div class="p"><span class="f">from</span> £850<span class="u">up to five pages</span></div><p>A hand-coded website designed around your business. Fast, secure and no platform subscription.</p><ul><li><span aria-hidden="true">✓</span>Custom design, with colour scheme and logo included</li><li><span aria-hidden="true">✓</span>Works on phones, tablets and desktops</li><li><span aria-hidden="true">✓</span>Basic SEO setup</li><li><span aria-hidden="true">✓</span>Contact and enquiry forms</li><li><span aria-hidden="true">✓</span>A walkthrough and launch support</li></ul></div><div class="gr-pr"><div class="g">Websites</div><h3>Website with booking and payments</h3><div class="p"><span class="f">from</span> £850<span class="u">plus booking setup, quoted</span></div><p>Everything in an HTML website, plus online booking and payments so customers can book and pay without a phone call.</p><ul><li><span aria-hidden="true">✓</span>Everything in an HTML website</li><li><span aria-hidden="true">✓</span>Online booking with live availability</li><li><span aria-hidden="true">✓</span>Take payments or deposits online</li><li><span aria-hidden="true">✓</span>Booking confirmations sent automatically</li></ul></div><div class="gr-pr"><div class="g">Websites</div><h3>Single-page website</h3><div class="p"><span class="f">from</span> £400<span class="u">one page, done properly</span></div><p>A simple one-page website for when you need to get online properly without a bigger build.</p><ul><li><span aria-hidden="true">✓</span>Custom design, not a stock template</li><li><span aria-hidden="true">✓</span>Works on phones, tablets and desktops</li><li><span aria-hidden="true">✓</span>Contact form and basic SEO setup</li><li><span aria-hidden="true">✓</span>A walkthrough so you’re confident using it</li></ul></div></div></div>
+        <div class="pc-panel" id="pc-plat"><h3 class="pc-h">Platform websites</h3><div class="gr-prgrid"><div class="gr-pr"><div class="g">Websites</div><h3>Wix starter website</h3><div class="p"><span class="f">from</span> £400<span class="u">plus your platform plan on Wix</span></div><p>A starter site on Wix, for when you need to get online properly and update it yourself.</p><ul><li><span aria-hidden="true">✓</span>Custom design, not a stock template</li><li><span aria-hidden="true">✓</span>Works on phones, tablets and desktops</li><li><span aria-hidden="true">✓</span>Contact form and basic SEO setup</li><li><span aria-hidden="true">✓</span>A walkthrough so you’re confident using it</li></ul></div><div class="gr-pr"><div class="g">Websites</div><h3>Shopify, Squarespace or Wix website</h3><div class="p" style="font-size:38px">Quoted<span class="u">for your project, plus your platform plan</span></div><p>A full site on the platform that suits you, so you can manage products, bookings and content yourself.</p><ul><li><span aria-hidden="true">✓</span>Shopify for online shops with room to grow</li><li><span aria-hidden="true">✓</span>Squarespace for clean, image-led sites</li><li><span aria-hidden="true">✓</span>Wix for booking, members areas and small shops</li><li><span aria-hidden="true">✓</span>Your account, in your name, from day one</li></ul></div></div></div>
+        <div class="pc-extra"><h3 class="pc-h" style="margin:0 0 26px;font-weight:900;font-size:24px;text-transform:uppercase">Add-ons and ongoing</h3><div class="gr-prgrid"><div class="gr-pr"><div class="g">Ongoing</div><h3>SEO</h3><div class="p"><span class="f">from</span> £125<span class="u">a month</span></div><p>Done-for-you local SEO to get you showing up on Google and Google Maps, month after month.</p><ul><li><span aria-hidden="true">✓</span>Google Business Profile setup and posts</li><li><span aria-hidden="true">✓</span>New and improved local pages</li><li><span aria-hidden="true">✓</span>Technical and speed fixes</li><li><span aria-hidden="true">✓</span>A plain-English monthly update</li></ul></div><div class="gr-pr"><div class="g">Ongoing</div><h3>Social media support</h3><div class="p"><span class="f">from</span> £95<span class="u">a month</span></div><p>On-brand graphics and templates that keep your social media looking consistent and professional.</p><ul><li><span aria-hidden="true">✓</span>Branded post templates</li><li><span aria-hidden="true">✓</span>Graphics for offers, events and news</li><li><span aria-hidden="true">✓</span>Profile and cover images</li><li><span aria-hidden="true">✓</span>Content that matches your website</li></ul></div><div class="gr-pr"><div class="g">Bespoke</div><h3>Web apps</h3><div class="p"><span class="f">from</span> £1,250</div><p>Member areas, course portals, booking tools and client apps for when a website isn’t enough.</p><ul><li><span aria-hidden="true">✓</span>Private logins and member areas</li><li><span aria-hidden="true">✓</span>Installs on a phone like an app</li><li><span aria-hidden="true">✓</span>Built around how your business works</li><li><span aria-hidden="true">✓</span>Scoped and quoted properly before we start</li></ul></div></div></div>
+        <p style="margin:30px 0 0;font-size:14px;color:#6b6b62;">All prices are starting points and there’s no VAT to add, as Gone Rogue Web Design Ltd isn’t VAT registered. Your quote depends on what you need. Want the full picture? <a class="grx-hover8" href="guide-small-business-website-cost.html" style="font-weight:800;color:#121311;border-bottom:1px solid #121311;">Read my guide to website costs</a>.</p>
+      </div>
+    </section>
+    <script>
+    (function(){
+      var opts=[].slice.call(document.querySelectorAll('.pc-opt'));
+      var panels=opts.map(function(o){return document.getElementById(o.getAttribute('aria-controls'))});
+      panels.forEach(function(p){p.hidden=true});
+      opts.forEach(function(o,i){o.addEventListener('click',function(){opts.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false');panels[k].hidden=k!==i});})});
+    })();
+    </script>
 
     <!-- WAYS TO PAY (lime) -->
     <div data-reveal="" class="gr-pad" id="ways-to-pay" style="background:#cdf23a;padding:92px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
@@ -280,6 +330,6 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
   </div>
 </div>
 <script src="assets/site.js?v=20261223" defer></script>
-<script src="assets/rogue.js?v=20261226e" defer></script>
+<script src="assets/rogue.js?v=20261226h" defer></script>
 </body>
 </html>
