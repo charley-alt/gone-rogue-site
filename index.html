@@ -269,19 +269,64 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
       </div>
     </div>
 
-    <!-- ABOUT -->
-    <div data-reveal="" class="gr-about" style="display:flex;background:#121311;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
-      <div class="gr-about-img" style="width:44%;position:relative;overflow:hidden;min-height:560px;background:#1b1b19;">
-        <img width="1100" height="825" loading="lazy" src="assets/charley-brick.webp" alt="Charley Purkiss, founder of Gone Rogue" data-focus="0.45,0.3" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 30%;">
+    <!-- ABOUT (cut-out stickers + scroll reveal) -->
+    <style>
+    .ga{position:relative;overflow:hidden;background:#121311;color:#f4f3ee;padding:clamp(70px,8vw,120px) max(5vw,16px);text-align:center;isolation:isolate}
+    .ga-in{position:relative;z-index:2;max-width:860px;margin:0 auto}
+    .ga-eye{display:block;margin-bottom:22px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#cdf23a}
+    .ga h2{margin:0 0 34px;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(44px,6vw,88px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+    .ga h2 span{font-family:Valentino,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:#cdf23a}
+    .ga-big{margin:0 auto;font-family:Archivo,sans-serif;font-weight:600;font-size:clamp(20px,2.4vw,36px);line-height:1.2;letter-spacing:-.015em}
+    .ga-w{color:rgba(244,243,238,.18);transition:color .35s}
+    .ga-w.on{color:#f4f3ee}
+    .ga-hl{font-family:Valentino,serif;font-style:italic;font-weight:400;font-size:1.6em;line-height:1;letter-spacing:0}
+    .ga-hl.on{color:#cdf23a}
+    .ga-more{display:inline-flex;align-items:center;min-height:52px;margin-top:44px;padding:16px 30px;border-radius:999px;background:#cdf23a;color:#121311;font:800 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .2s}
+    .ga-more:hover{transform:rotate(-2deg) scale(1.04)}
+    .ga-s{position:absolute;z-index:1;pointer-events:none;will-change:transform;transform:translateY(calc(var(--p,0) * var(--sp) * 1px)) rotate(var(--r))}
+    .ga-s img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+    .ga-s .gx-frame{background:#f4f3ee;border-radius:10px;padding:18px 6px 6px;position:relative;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+    .ga-s .gx-frame img{border-radius:6px;filter:none;aspect-ratio:900/478;object-fit:cover;object-position:top}
+    .ga-s .gx-dots{position:absolute;top:7px;left:9px;display:flex;gap:4px}.ga-s .gx-dots i{width:5px;height:5px;border-radius:50%;background:#c9c7bd}
+    .ga-bob{animation:gabob 8s ease-in-out infinite}
+    .ga-me{position:relative}
+    .ga-s .ga-logo{position:absolute;width:30%;left:-6%;bottom:6%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5));animation:gawob 6s ease-in-out infinite}
+    .ga-spark{position:absolute;width:13%;right:14%;top:-4%;fill:#cdf23a;animation:gapulse 3.2s ease-in-out infinite}
+    .ga-spark svg{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+    .ga-spark2{right:auto;left:16%;top:-6%;width:18%;animation-delay:-1.6s}
+    .ga-spark3{right:-3%;top:42%;width:9%;fill:#f4f3ee;animation-delay:-.8s}
+    @keyframes gawob{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+    @keyframes gapulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.78) rotate(20deg)}}
+    .ga-c2{width:clamp(320px,34vw,520px);right:-1%;bottom:0;--r:0deg;--sp:0}
+    .ga-w1{width:clamp(170px,17vw,260px);right:5%;top:10%;--r:8deg;--sp:-.2}
+    .ga-w2{width:clamp(160px,15vw,230px);left:6%;bottom:9%;--r:-5deg;--sp:.18}
+    @keyframes gabob{50%{transform:translateY(-14px)}}
+    @media (max-width:1100px){.ga-w1,.ga-w2{display:none}}
+    @media (max-width:860px){
+      .ga{padding:70px 20px 310px}
+      .ga-c2{width:330px;left:0;right:0;margin:0 auto;bottom:0}
+    }
+    @media (prefers-reduced-motion:reduce){.ga-bob,.ga-s .ga-logo,.ga-spark{animation:none}.ga-w{color:#f4f3ee}.ga-hl{color:#cdf23a}}
+    </style>
+    <section class="ga" id="ga" aria-labelledby="ga-h">
+      <div class="ga-s ga-c2" aria-hidden="true"><div class="ga-me"><img src="assets/charley-brick-2-cutout.webp" alt="" width="900" height="753" loading="lazy"><img class="ga-logo" src="assets/logo-sticker.webp" alt="" width="480" height="480" loading="lazy"><span class="ga-spark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="ga-spark ga-spark2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="ga-spark ga-spark3"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span></div></div>
+      <div class="ga-s ga-w1" aria-hidden="true"><div class="ga-bob" style="animation-delay:-5s"><div class="gx-frame"><span class="gx-dots"><i></i><i></i><i></i></span><img src="assets/work/wavehouse-900.webp" alt="" width="900" height="478" loading="lazy"></div></div></div>
+      <div class="ga-s ga-w2" aria-hidden="true"><div class="ga-bob" style="animation-delay:-1.5s"><div class="gx-frame"><span class="gx-dots"><i></i><i></i><i></i></span><img src="assets/work/foxglove-900.webp" alt="" width="900" height="478" loading="lazy"></div></div></div>
+      <div class="ga-in">
+        <span class="ga-eye">The human behind it</span>
+        <h2 id="ga-h">Hi, I’m <span>Charley.</span></h2>
+        <p class="ga-big"><span class="ga-w">I</span> <span class="ga-w">started</span> <span class="ga-w">Gone</span> <span class="ga-w">Rogue</span> <span class="ga-w">with</span> <span class="ga-w">one</span> <span class="ga-w">idea:</span> <span class="ga-w">small</span> <span class="ga-w">businesses</span> <span class="ga-w">deserve</span> <span class="ga-w">proper</span> <span class="ga-w">websites.</span> <span class="ga-w">Not</span> <span class="ga-w">watered-down</span> <span class="ga-w">versions</span> <span class="ga-w">of</span> <span class="ga-w">what</span> <span class="ga-w">the</span> <span class="ga-w">big</span> <span class="ga-w">brands</span> <span class="ga-w">get.</span> <span class="ga-w">The</span> <span class="ga-w">real</span> <span class="ga-w">thing,</span> <span class="ga-w">designed</span> <span class="ga-w">around</span> <span class="ga-w">who</span> <span class="ga-w">you</span> <span class="ga-w">are,</span> <span class="ga-w">what</span> <span class="ga-w">you</span> <span class="ga-w">do,</span> <span class="ga-w">and</span> <span class="ga-w">the</span> <span class="ga-w">people</span> <span class="ga-w">you</span> <span class="ga-w">want</span> <span class="ga-w">to</span> <span class="ga-w">reach.</span> <span class="ga-w">No</span> <span class="ga-w">account</span> <span class="ga-w">managers,</span> <span class="ga-w">no</span> <span class="ga-w">handoffs,</span> <span class="ga-w">and</span> <span class="ga-w">no</span> <span class="ga-w">one</span> <span class="ga-w">who</span> <span class="ga-w">doesn’t</span> <span class="ga-w">know</span> <span class="ga-w">your</span> <span class="ga-w">project.</span> <span class="ga-w">Just</span> <span class="ga-w">a</span> <span class="ga-w">designer</span> <span class="ga-w">who</span> <span class="ga-w">actually</span> <span class="ga-w ga-hl" style="margin-left:.3em">gives</span> <span class="ga-w ga-hl">a</span> <span class="ga-w ga-hl">damn.</span></p>
+        <a class="ga-more" href="about.html">A bit more about me</a>
       </div>
-      <div class="gr-about-txt" style="width:56%;padding:88px 56px;display:flex;flex-direction:column;justify-content:center;">
-        <div style="font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#cdf23a;margin-bottom:22px;">The human behind it</div>
-        <h2 class="gr-h2" style="margin:0;font-weight:900;font-size:49px;line-height:.94;letter-spacing:-.02em;text-transform:uppercase;color:#f4f3ee;">Hi, I’m <span style="font-family: 'Valentino',serif; font-weight: 400; font-style: italic; text-transform: none; color: #cdf23a; font-size:1.76em; margin-top: 10px; margin-right: 10px; margin-bottom: 10px;margin-left:.22em">Charley.</span></h2>
-        <p style="max-width:480px;margin:28px 0 0;font-size:16px;line-height:1.75;color:#b9b9b1;">I started Gone Rogue with one idea: small businesses deserve proper websites. Not watered-down versions of what the big brands get. The real thing, designed around who you are, what you do, and the people you want to reach.</p>
-        <p style="max-width:480px;margin:18px 0 0;font-size:16px;line-height:1.75;color:#b9b9b1;">No account managers, no handoffs, and no one who doesn’t know your project. Just a designer who actually <span style="font-family: 'Valentino',serif; font-style: italic; color: #f4f3ee; font-size:29px; margin-top: 5px; margin-right: 5px; margin-bottom: 5px; margin-left: 5px">gives a damn.</span></p>
-        <a href="about.html" style="margin-top:34px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#cdf23a;cursor:pointer;width:max-content;border-bottom:1px solid rgba(205,242,58,.4);padding-bottom:4px;">→ A Bit More About Me</a>
-      </div>
-    </div>
+    </section>
+    <script>
+    {
+      const g=document.getElementById('ga'),ws=[...g.querySelectorAll('.ga-w')];
+      function f(){const r=g.getBoundingClientRect(),vh=innerHeight;g.style.setProperty('--p',(vh/2-(r.top+r.height/2)).toFixed(0));
+        const big=g.querySelector('.ga-big').getBoundingClientRect();const t=Math.min(1,Math.max(0,(vh*.85-big.top)/(big.height+vh*.35)));const n=Math.round(t*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
+      addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+    }
+    </script>
 
     <!-- SERVICES (stacking folders) -->
     <style>
@@ -323,11 +368,22 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     .gs-list li::before{content:"✦";flex:none;font-size:.8em}
     .gs-foot{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center;margin-top:70px;font-size:15px;color:#33332e}
     .gs-foot a{color:#121311;font-weight:800}
-    @media (max-width:860px){
-      .gs-item{position:relative;top:auto;margin-bottom:76px}
-      .gs-tab{left:calc(var(--i) * 9%)}
-      .gs-card{grid-template-columns:1fr;min-height:0;transform:rotate(calc(var(--r) * .5))}
-      .gs h2 .gx-st{right:-10px;top:-46px;width:40px;height:40px}
+    .gs-jump{display:none}
+    @media (max-width:980px){.gs-card{grid-template-columns:1fr;min-height:0}.gs-shot{max-width:520px}}
+    @media (max-width:640px){
+      .gs-jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-36px -16px 26px;padding:0 16px}
+      .gs-jump::-webkit-scrollbar{display:none}
+      .gs-jump button{flex:none;min-height:44px;padding:11px 18px;border-radius:999px;border:1.5px solid #121311;background:transparent;color:#121311;font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+      .gs-jump button[aria-current=true]{background:#121311;color:#cdf23a}
+      .gs-list-wrap{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:52px 16px 30px;scroll-padding:0 16px}
+      .gs-list-wrap::-webkit-scrollbar{display:none}
+      .gs-item{position:sticky;top:auto;left:calc(16px + var(--i) * 6px);flex:0 0 82%;margin:0;scroll-snap-align:start;display:flex}
+      .gs-item:last-child{margin-right:16px}
+      .gs-card{transform:none;width:100%;align-content:start;padding:34px 22px 28px;box-shadow:-14px 10px 28px -14px rgba(18,19,17,.45)}
+      .gs-tab,.gs-item:nth-child(n) .gs-tab{left:0}
+      .gs-item .gs-card{border-top-left-radius:0}.gs-tab::before{display:none}
+      .gs-list li{font-size:16px;padding:12px 0}
+      .gs-head{margin-bottom:60px}
     }
     </style>
     <section class="gs" id="services" aria-labelledby="gs-h">
@@ -336,7 +392,8 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
           <div><span class="gs-eye">Services</span><h2 id="gs-h">What I do.</h2></div>
           <p>I design and build websites and web apps for small businesses in North Devon and right across the UK. Fast, professional websites that get you found on Google and turn visitors into enquiries, and custom web apps for member areas, course portals and client tools when a website isn’t enough.</p>
         </div>
-        <ol class="gs-list-wrap">
+        <nav class="gs-jump" aria-label="Jump to a service"><button type="button" data-i="0" aria-current="true">Websites</button><button type="button" data-i="1">Local SEO</button><button type="button" data-i="2">Social media</button><button type="button" data-i="3">Web apps</button><button type="button" data-i="4">Care plans</button></nav>
+        <ol class="gs-list-wrap" id="gsList">
           <li class="gs-item" style="--i:0"><article class="gs-card" style="--bg:#cdf23a;--fg:#121311;--r:-2deg">
             <span class="gs-tab">Websites</span>
             <div class="gs-l"><h3>Websites<span class="v">that work.</span></h3><p>A proper website that looks great, works on every device and makes people want to get in touch. Hand-coded in HTML for speed, or built on Shopify, Squarespace or Wix if you’d rather update it yourself.</p><p class="gs-pr">Single-page and Wix starter sites from £400. HTML websites from £850.</p><a class="gs-go" href="services.html">See website options</a></div>
@@ -362,6 +419,15 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
         <div class="gs-foot"><span>Every project gets a fixed quote before anything starts.</span><a href="pricing.html">See full pricing</a><a href="services.html">Explore all services</a></div>
       </div>
     </section>
+    <script>
+    {
+      const eq=()=>{const cs=[...document.querySelectorAll('.gs-card')];cs.forEach(c=>c.style.minHeight='');if(innerWidth>640){const m=Math.max(...cs.map(c=>c.offsetHeight));cs.forEach(c=>c.style.minHeight=m+'px')}};eq();addEventListener('resize',eq);addEventListener('load',eq);
+      const L=document.getElementById('gsList'),B=[...document.querySelectorAll('.gs-jump button')],I=[...L.children];
+      const step=()=>I[0].offsetWidth+30;
+      B.forEach(b=>b.addEventListener('click',()=>L.scrollTo({left:+b.dataset.i*step(),behavior:'smooth'})));
+      let t;L.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const k=Math.min(I.length-1,Math.round(L.scrollLeft/step()));B.forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const a=B[k];if(a)a.parentNode.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})},80)},{passive:true});
+    }
+    </script>
 
     <!-- PROCESS -->
     <div data-reveal="" id="how-it-works" class="gr-proc gr-pad" style="background:#121311;padding:96px 52px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);">
