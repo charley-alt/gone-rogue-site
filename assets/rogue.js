@@ -35,7 +35,7 @@
     if (!(isLime(b) || n % 3 === 0)) return;
     if (getComputedStyle(s).position === 'static') s.style.position = 'relative';
     if (getComputedStyle(s).overflow === 'visible') s.style.overflow = 'hidden';
-    var fill = isLime(b) ? '#121311' : (isDark(b) ? '#cdf23a' : '#5d6b10');
+    var fill = isLime(b) ? '#121311' : (isDark(b) ? '#cdf23a' : '#ff3d9a');
     add(s, SPARK, 'rg-sp', 'width:40px;height:40px;right:6%;top:12%;fill:' + fill);
     add(s, SPARK, 'rg-sp', 'width:24px;height:24px;right:12%;top:26%;fill:' + fill + ';animation-delay:-1.6s');
   });
@@ -54,7 +54,7 @@
   var cands = Array.prototype.slice.call(document.querySelectorAll('.gr-page div, .gr-page article, .gr-page li, .gr-page a, .gr-page details, .gr-page blockquote, .gr-page figure'));
   var cards = [];
   cands.forEach(function (el) {
-    if (el.closest('nav,footer,.gr-menu,.gr-marq,.gr-dk,.gs,.ga,form,[data-form],.gr-nm-win,.rg-star,.rg-me,.cs-wrap,.cs-hshot,.pf') || el.classList.contains('rg-pill')) return;
+    if (el.closest('nav,footer,.gr-menu,.gr-marq,.gr-dk,.gs,.ga,form,[data-form],.gr-nm-win,.rg-star,.rg-me,.cs-wrap,.cs-hshot,.pf,.sv-fold,.sw') || el.classList.contains('rg-pill')) return;
     var w = el.offsetWidth, h = el.offsetHeight;
     if (w < 150 || h < 70 || w > (vw < 760 ? vw - 24 : vw * 0.72)) return;
     var cs = getComputedStyle(el);

@@ -65,8 +65,8 @@ h1,h2{text-wrap:balance}
   .gr-cmp tr{padding:18px 0;border-bottom:1px solid #d6d4cb}
   .gr-cmp td{border:0 !important;padding:2px 0 !important}
   .gr-cmp td:first-child{font-size:18px;margin-bottom:6px;white-space:normal}
-  .gr-cmp td:nth-child(2)::before{content:"Best for: ";font-weight:800;color:#5d6b10}
-  .gr-cmp td:nth-child(3)::before{content:"Watch out for: ";font-weight:800;color:#5d6b10}
+  .gr-cmp td:nth-child(2)::before{content:"Best for: ";font-weight:800;color:#ff3d9a}
+  .gr-cmp td:nth-child(3)::before{content:"Watch out for: ";font-weight:800;color:#ff3d9a}
 }
 
 /* Marquee: one size on every page and every screen */
