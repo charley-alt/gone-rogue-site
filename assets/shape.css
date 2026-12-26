@@ -4,3 +4,32 @@ html body .hx-m .hx-f.hx-f,html body .hx-m .hx-b.hx-b{border-radius:22px!importa
 html body .rg-pill.rg-pill,html body .hx-btn.hx-btn,html body .hx-cta.hx-cta{border-radius:999px!important}
 
 html body .nx-fold.nx-fold{border-radius:0 22px 22px 22px!important}
+
+/* Burger button */
+html body .gr-burger{width:52px;height:52px;box-sizing:border-box;border-radius:50%;background:#cdf23a;align-items:center;justify-content:center;gap:6px!important;padding:0!important;position:relative;z-index:1002}
+html body .gr-burger span{width:22px!important;height:2.5px!important;border-radius:2px;background:#121311!important;transition:transform .3s cubic-bezier(.3,1.4,.4,1)}
+html body .gr-burger span:nth-child(2){display:none!important}
+html body .hx-nav .gr-burger{background:#121311}
+html body .hx-nav .gr-burger span{background:#cdf23a!important}
+html body:has(.gr-menu-open) .gr-burger span:first-child{transform:translateY(4.25px) rotate(45deg)}
+html body:has(.gr-menu-open) .gr-burger span:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+html body:has(.gr-menu-open) .hx-nav .gr-burger{background:#cdf23a}
+html body:has(.gr-menu-open) .hx-nav .gr-burger span{background:#121311!important}
+
+/* Fly-out menu */
+html body .gr-menu.gr-menu-open{position:fixed!important;inset:0!important;z-index:1000!important;background:#121311!important;padding:112px 28px 34px!important;flex-direction:column!important;overflow-y:auto;box-sizing:border-box}
+html body .gr-menu.gr-menu-open a{font-family:Archivo,sans-serif!important;font-size:28px!important;font-weight:900!important;line-height:1!important;letter-spacing:-.01em!important;text-transform:uppercase!important;color:#f4f3ee!important;padding:10px 0!important;text-decoration:none;animation:grm-in .45s cubic-bezier(.2,.9,.3,1) both}
+html body .gr-menu.gr-menu-open a:hover,html body .gr-menu.gr-menu-open a:focus-visible{color:#cdf23a!important}
+html body .gr-menu.gr-menu-open a:last-child:hover{color:#121311!important;background:#ff5aab!important}
+html body .gr-menu.gr-menu-open a[aria-current="page"]{color:#cdf23a!important}
+html body .gr-menu.gr-menu-open a:last-child{align-self:flex-start;display:inline-block;margin-top:28px!important;font-size:15px!important;font-weight:800!important;letter-spacing:.1em!important;text-align:center;color:#121311!important;background:#ff3d9a!important;border:4px solid #ffffff!important;border-radius:999px!important;padding:15px 30px!important;transform:rotate(-2.5deg);box-shadow:0 12px 20px -10px rgba(0,0,0,.6)}
+html body .gr-menu.gr-menu-open a:nth-child(2){animation-delay:.04s}html body .gr-menu.gr-menu-open a:nth-child(3){animation-delay:.08s}html body .gr-menu.gr-menu-open a:nth-child(4){animation-delay:.12s}html body .gr-menu.gr-menu-open a:nth-child(5){animation-delay:.16s}html body .gr-menu.gr-menu-open a:nth-child(6){animation-delay:.2s}html body .gr-menu.gr-menu-open a:nth-child(7){animation-delay:.24s}
+@keyframes grm-in{from{opacity:0;transform:translateY(14px)}}
+html body:has(.gr-menu-open){overflow:hidden}
+html body:has(.gr-menu-open) .gr-nav{position:relative;z-index:1001}
+html body:has(.gr-menu-open) .gr-nav.hx-nav{position:absolute}
+@media (prefers-reduced-motion: reduce){html body .gr-menu.gr-menu-open a{animation:none}html body .gr-burger span{transition:none}}
+
+/* Logo stamp in every nav */
+html body .hx-logo{display:block;width:64px;height:64px;box-sizing:border-box;border:3px solid #121311;border-radius:50%}
+@media (max-width:700px){html body .hx-logo{width:52px;height:52px}}
