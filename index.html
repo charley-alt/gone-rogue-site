@@ -271,7 +271,7 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
 
     <!-- ABOUT (cut-out stickers + scroll reveal) -->
     <style>
-    .ga{position:relative;overflow:hidden;background:#121311;color:#f4f3ee;padding:clamp(70px,8vw,120px) max(5vw,16px);text-align:center;isolation:isolate}
+    .ga{position:relative;overflow:hidden;background:#121311;color:#f4f3ee;padding:clamp(70px,8vw,120px) max(5vw,16px) 0;text-align:center;isolation:isolate}
     .ga-in{position:relative;z-index:2;max-width:860px;margin:0 auto}
     .ga-eye{display:block;margin-bottom:22px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#cdf23a}
     .ga h2{margin:0 0 34px;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(44px,6vw,88px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
@@ -290,34 +290,30 @@ body.gr-armed [data-reveal].gr-show{opacity:1;transform:none;}
     .ga-s .gx-dots{position:absolute;top:7px;left:9px;display:flex;gap:4px}.ga-s .gx-dots i{width:5px;height:5px;border-radius:50%;background:#c9c7bd}
     .ga-bob{animation:gabob 8s ease-in-out infinite}
     .ga-me{position:relative}
-    .ga-s .ga-logo{position:absolute;width:30%;left:-6%;bottom:6%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5));animation:gawob 6s ease-in-out infinite}
+    .ga-c2 .ga-logo{position:absolute;width:30%;left:-6%;bottom:6%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5));animation:gawob 6s ease-in-out infinite}
     .ga-spark{position:absolute;width:13%;right:14%;top:-4%;fill:#cdf23a;animation:gapulse 3.2s ease-in-out infinite}
     .ga-spark svg{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
     .ga-spark2{right:auto;left:16%;top:-6%;width:18%;animation-delay:-1.6s}
     .ga-spark3{right:-3%;top:42%;width:9%;fill:#f4f3ee;animation-delay:-.8s}
     @keyframes gawob{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
     @keyframes gapulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.78) rotate(20deg)}}
-    .ga-c2{width:clamp(320px,34vw,520px);right:-1%;bottom:0;--r:0deg;--sp:0}
-    .ga-w1{width:clamp(170px,17vw,260px);right:5%;top:10%;--r:8deg;--sp:-.2}
-    .ga-w2{width:clamp(160px,15vw,230px);left:6%;bottom:9%;--r:-5deg;--sp:.18}
+    .ga-c2{position:relative;z-index:1;width:clamp(290px,32vw,460px);margin:56px auto 0}
+    .ga-c2 img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
     @keyframes gabob{50%{transform:translateY(-14px)}}
-    @media (max-width:1100px){.ga-w1,.ga-w2{display:none}}
     @media (max-width:860px){
-      .ga{padding:70px 20px 310px}
-      .ga-c2{width:330px;left:0;right:0;margin:0 auto;bottom:0}
+      .ga{padding:70px 20px 0}
+      .ga-c2{width:min(330px,88%);margin-top:48px}
     }
-    @media (prefers-reduced-motion:reduce){.ga-bob,.ga-s .ga-logo,.ga-spark{animation:none}.ga-w{color:#f4f3ee}.ga-hl{color:#cdf23a}}
+    @media (prefers-reduced-motion:reduce){.ga-bob,.ga-c2 .ga-logo,.ga-spark{animation:none}.ga-w{color:#f4f3ee}.ga-hl{color:#cdf23a}}
     </style>
     <section class="ga" id="ga" aria-labelledby="ga-h">
-      <div class="ga-s ga-c2" aria-hidden="true"><div class="ga-me"><img src="assets/charley-brick-2-cutout.webp" alt="" width="900" height="753" loading="lazy"><img class="ga-logo" src="assets/logo-sticker.webp" alt="" width="480" height="480" loading="lazy"><span class="ga-spark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="ga-spark ga-spark2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="ga-spark ga-spark3"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span></div></div>
-      <div class="ga-s ga-w1" aria-hidden="true"><div class="ga-bob" style="animation-delay:-5s"><div class="gx-frame"><span class="gx-dots"><i></i><i></i><i></i></span><img src="assets/work/wavehouse-900.webp" alt="" width="900" height="478" loading="lazy"></div></div></div>
-      <div class="ga-s ga-w2" aria-hidden="true"><div class="ga-bob" style="animation-delay:-1.5s"><div class="gx-frame"><span class="gx-dots"><i></i><i></i><i></i></span><img src="assets/work/foxglove-900.webp" alt="" width="900" height="478" loading="lazy"></div></div></div>
       <div class="ga-in">
         <span class="ga-eye">The human behind it</span>
         <h2 id="ga-h">Hi, I’m <span>Charley.</span></h2>
         <p class="ga-big"><span class="ga-w">I</span> <span class="ga-w">started</span> <span class="ga-w">Gone</span> <span class="ga-w">Rogue</span> <span class="ga-w">with</span> <span class="ga-w">one</span> <span class="ga-w">idea:</span> <span class="ga-w">small</span> <span class="ga-w">businesses</span> <span class="ga-w">deserve</span> <span class="ga-w">proper</span> <span class="ga-w">websites.</span> <span class="ga-w">Not</span> <span class="ga-w">watered-down</span> <span class="ga-w">versions</span> <span class="ga-w">of</span> <span class="ga-w">what</span> <span class="ga-w">the</span> <span class="ga-w">big</span> <span class="ga-w">brands</span> <span class="ga-w">get.</span> <span class="ga-w">The</span> <span class="ga-w">real</span> <span class="ga-w">thing,</span> <span class="ga-w">designed</span> <span class="ga-w">around</span> <span class="ga-w">who</span> <span class="ga-w">you</span> <span class="ga-w">are,</span> <span class="ga-w">what</span> <span class="ga-w">you</span> <span class="ga-w">do,</span> <span class="ga-w">and</span> <span class="ga-w">the</span> <span class="ga-w">people</span> <span class="ga-w">you</span> <span class="ga-w">want</span> <span class="ga-w">to</span> <span class="ga-w">reach.</span> <span class="ga-w">No</span> <span class="ga-w">account</span> <span class="ga-w">managers,</span> <span class="ga-w">no</span> <span class="ga-w">handoffs,</span> <span class="ga-w">and</span> <span class="ga-w">no</span> <span class="ga-w">one</span> <span class="ga-w">who</span> <span class="ga-w">doesn’t</span> <span class="ga-w">know</span> <span class="ga-w">your</span> <span class="ga-w">project.</span> <span class="ga-w">Just</span> <span class="ga-w">a</span> <span class="ga-w">designer</span> <span class="ga-w">who</span> <span class="ga-w">actually</span> <span class="ga-w ga-hl" style="margin-left:.3em">gives</span> <span class="ga-w ga-hl">a</span> <span class="ga-w ga-hl">damn.</span></p>
         <a class="ga-more" href="about.html">A bit more about me</a>
       </div>
+      <div class="ga-c2" aria-hidden="true"><div class="ga-me"><img src="assets/charley-brick-2-cutout.webp" alt="" width="900" height="753" loading="lazy"><img class="ga-logo" src="assets/logo-sticker.webp" alt="" width="480" height="480" loading="lazy"><span class="ga-spark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="ga-spark ga-spark2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span><span class="ga-spark ga-spark3"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c4 30 16 42 50 50-34 8-46 20-50 50-4-30-16-42-50-50 34-8 46-20 50-50z"/></svg></span></div></div>
     </section>
     <script>
     {
